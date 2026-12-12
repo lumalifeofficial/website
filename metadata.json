@@ -1,6 +1,6 @@
 {
-  "name": "LUMAA LIFE",
-  "description": "LUMAA LIFE — Original IP Merch & Stationery Pre-Order Storefront by LUMAA GROUP",
+  "name": "LUMAA LIFE — IP Merch & Stationery Pre-Order",
+  "description": "LUMAA LIFE by LUMAA GROUP — Original IP merchandise, creative stationery, and lifestyle pre-order storefront.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

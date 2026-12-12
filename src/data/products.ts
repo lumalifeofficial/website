@@ -1,7 +1,7 @@
-import { Product, ProductVariant } from '../types/lumaa';
+import type { Product, ProductVariant } from '../types';
 
 export const LUMAA_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDFyGcu5Xp5PbgxYgNJj037ECDXep85-lBQn2L5RZcA0wyOG6JEN-gVA5JaTNJTcELqBSb0XwXccPHKBR1jqYsjsqZ2LMlrI8mQ05gL79fRKvJHcsBKLen_Ir41_WNSvevcsuNvVXokJ0pHVi24oTsdJxjtM1CfM8gfYrNzhoatV7ecbGwnw9l7svo3mR3F_b2THwFMZarRO1Idy2wveg_LcapzfruIC1LOmvBTUUx1Lwp-IRJE_rY42-0';
+  'https://lh3.googleusercontent.com/aida/ALJJyrAY6UR5L-gHR9l1I_aCKfk5tblMfyz9-j-oEUQiwcp2C80zFIL8QOhQJCn5JpLTGAfTWhgq4tqQh60SqxV7QY9lhYq4A_2EIp0o_28Rt4btYIi-lmP7DQC6O8F18CnuwqiO99EK3wq_pMM2cAqmlMbkgEdYgT7JGuZyp2wjhgBkuHmlj-5OSkvzENX5y2ZIUw6H3eRK83yG5mkoloq7x2D3s8-qDyIiiNxnHyQZZzRCm9IU8cT-c09DW5E';
 
 export const PRODUCTS: Product[] = [
   {
@@ -13,13 +13,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Accessories',
     designer: 'Mochi Bear IP',
     price: 18,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA58M9UpacKJicTdtFuTrm12MkafOZs7Llm6pdYigwtzbchDoFrOp5MHSDi0jGWEbaoatyUmeu47HbmFbBRDhCU18oj9LbuUgwZdjfn0EVpqHHqi6RltInlHCz5Bns1BI5IRLq8deosb-F7V1erArlfGg4vGoz8XWnfaGIb8l0rgiIBvyokr3DzTr3LEf5Abxiu-4AZjXFEUcc66Qx_Mlv7krBjPnf1GKTXEXCT-C30yBP4qz0aLjZ_yVtTChfAW_c',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrAZcXGfbimy4Ghb-rwIiQhOOZ6KS_V0-izD-Vlw5RFBLHpcvtLZ4Bd7tobAiujUDN3Gti0Ri0KlHM7vmVK-qCBzgvcK-gAFpN8sfpDDMUtHVcgD3dfy_Trd26Vx67NIiCQp_uFe-LO7Euwow5nMWXsECn1PWFPywFPVzbl_IHkEVv7hCQ0P0n6QjwO1ZY5SPYLf4APeKNbXzYsRR7m3eZChfTbjslIXElgFwpZP1JxCRp_iYPqBmnFPec8aZkGk3Tg',
     desc: '双面夹层高清印刷，配星星金属扣，Pre-Order 约 10–14 天出货。',
     descEn: 'Double-sided clear acrylic print with star clasp. Pre-Order ships in ~10–14 days.',
-    whatIsIt:
-      '这是一款高透双层夹心亚克力随身挂件，图案被封存在两层亚克力中间，日常摩擦不易掉漆，适合挂在书包、AirPods 壳或钥匙串上。',
-    whatIsItEn:
-      'A double-layer sandwiched clear acrylic charm with artwork sealed inside to prevent scratches—great for backpacks, earbuds, or keys.',
+    whatIsIt: '这是一款高透双层夹心亚克力随身挂件，图案被封存在两层亚克力中间，日常摩擦不易掉漆，适合挂在书包、AirPods 壳或钥匙串上。',
+    whatIsItEn: 'A double-layer sandwiched clear acrylic charm with artwork sealed inside to prevent scratches—great for backpacks, earbuds, or keys.',
     material: '进口高透亚克力 + 锌合金星星扣',
     materialEn: 'Clear Double-Layer Acrylic + Star Clasp',
     size: '约 5.5 × 6.0 cm · 厚度 3.5 mm',
@@ -41,13 +39,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Bags & Storage',
     designer: 'Mochi Bear IP',
     price: 12,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6Hd1scNpNQI-I95iIYQ96Xnwc1wHNwVVYKuxyMZUesIL3YhQ1q_M7coxNsbbh0gzpQGa8SvA5MQI9xbB7Gvj4TEinfBu1iADAy-aQwhRqeRCYMSLVBDy67dg5zUPkHXQF4jFLyNsHsaJvg9C50SwPmStmof485jFznX5EjU3FDZC3Cq2hhnP5Wbxv68NGleDqWaaE4LaIEfu1GJ3tokIop1qVRmxC_636E3Z-ByghuWypv0_z7PaFQfA',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCV33EgOa813JmF3ujZpaE08pLtJEWm1pZs8J17Xdt_XslHLnaZWBrbqOswWnIsNrnEnk1gP_-gxex35ny1OJs3pyij4V_tU_rRKzJAr6fglCAw13nq9w07xXgIJlNW7r2PZGQhk39TOSn5m6Qk4BBcuZhD88Nw5kdM9HxSSjPkriSUenimgm2KWtbxLwsKkv7TEOm5BVjnyn-aI3L9RYg-dEa1g8YfvOhAztlyQk0nUr6zek5WlCkyLQ8',
     desc: '强力不伤纸张防滑 PP 夹，适合手账、票据与文件夹固定。',
     descEn: 'Non-slip paper-safe PP clips, ideal for journals, receipts, and folders.',
-    whatIsIt:
-      '一组两枚的磨砂 PP 材质文件/零食防潮封口夹，圆润边角不刮手、不留压痕，可用于固定厚本子内页、票据或零食袋。',
-    whatIsItEn:
-      'A set of 2 matte PP utility clips with smooth rounded edges—holds thick journal pages, receipts, or snack bags without creasing paper.',
+    whatIsIt: '一组两枚的磨砂 PP 材质文件/零食防潮封口夹，圆润边角不刮手、不留压痕，可用于固定厚本子内页、票据或零食袋。',
+    whatIsItEn: 'A set of 2 matte PP utility clips with smooth rounded edges—holds thick journal pages, receipts, or snack bags without creasing paper.',
     material: '加厚磨砂 PP 树脂 + 不锈钢弹簧',
     materialEn: 'Matte PP Resin + Stainless Spring',
     size: '约 4.5 × 4.0 cm / 枚（2 枚入）',
@@ -68,13 +64,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Bags & Storage',
     designer: 'LUMAA Studio',
     price: 39,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDDloKgwrq1nXZO2DbtJUdRe-nZRq81ynwd0SOYLYy54BnYBAuwLFdRy0CoOzo7AZmjSP6xssCbSpOlWtKhjmaPF0m2Bxwde0ONDY6tZqkf1FepPsk4ZH3ssH_KqOUqGFU1dazicEKa-4gL1FLwaa8MxjqDFSLAxy8d8UrxeBh7qqKTJhTeUXMCSvG8hMCnkcXvN-erL0JzSsA_Us3baVVn9iUpJJ7LQ5CyGX2YPBgVFo_lh0cqmQJ7W1JS',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrAzKVEaDWZSQE_g5yo0GOzmKZ5ofuItqOqoOudv3ELQ03h51zXYiOw-XZVWNagmv5P80Ju130He6guaZRRG41OB-YxzmtJePLNWinBM3wg2hULWJkLF1APMhYhGe_Cxszbdf6VjXVise_A2eTA3F0ZX5CtGMgx2M6LvGRYrgygMGszsMoJSIKOZPJudvDJq5H-djOj4NHNmUfSqfZo8KlTDU-eNODogk5lsB1RQMj-WzwxPgdV2DGLnsPq2',
     desc: '12 安厚实纯棉帆布，内附暗袋与小熊红丝带刺绣徽章。',
     descEn: 'Heavyweight 12oz cotton canvas with inner pocket and embroidered bear badge.',
-    whatIsIt:
-      '大容量日常通勤与上课帆布托特包，可轻松装下 14 寸笔电、A4 文件夹与水壶，内侧配有拉链暗袋收纳门禁卡与口红。',
-    whatIsItEn:
-      'A spacious everyday canvas tote that fits a 14-inch laptop, A4 folders, and a bottle, complete with an inner zip pocket for keys and cards.',
+    whatIsIt: '大容量日常通勤与上课帆布托特包，可轻松装下 14 寸笔电、A4 文件夹与水壶，内侧配有拉链暗袋收纳门禁卡与口红。',
+    whatIsItEn: 'A spacious everyday canvas tote that fits a 14-inch laptop, A4 folders, and a bottle, complete with an inner zip pocket for keys and cards.',
     material: '12oz 加厚纯棉帆布 + 立体毛巾绣章',
     materialEn: '12oz Cotton Canvas + Embroidered Patch',
     size: '38 × 34 × 10 cm（肩带高 26 cm）',
@@ -96,13 +90,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'Studio Butter',
     price: 28,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ-hVi5P87vd6QMXPbAO_YFYsnpJ19bQRZgyHI59tOBXZ3PR3DHRHiXhGsB1g9QxsgZDOsGv-SriQ2THX3jFs8-UVlTgA5yJCpYr9bqzAAWqq2gYP4ovntfhkUpsCXjsL2HjXYHSRjcXHcf7hJ3BnEiny-KmYxP5KjvtgEN7jbU82GPTU7UFJ9qg3vx1J7pV8h5jENm2In2R_sk44x1h3YvGuEL5fmXE04qroJAXkp9I74o6If2JVbxdt0VhhM',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZQBe7S5oZI9OtXiVcwcX95SHpW87pcUcH9NyfatqDRYyT-ghTGwkGK-u612OkzRN_esCsODc_8u1xbHpwFAPS1MROArBYybq-chdKzasW-DgBRNUdo0QoaKAHjNICszENftfA0_j14HgN0LK7AV4K5JdfJODGT6ba6yVCukkDWoCynBwZI6oIc9UHiR1c9_zVGTK1mG_80Q2JGX0yi-7o85ONq2IkZHViXCuBqjJeeej2Qxkovq0YaXcVGDW6',
     desc: '12 个月不同合作插画主题，300g 特种纸搭配稳固立式底座。',
     descEn: '12 illustrated monthly spreads on 300g art paper with sturdy standing base.',
-    whatIsIt:
-      '双面印刷立式桌面月历：正面为每月治愈插画与日期格，背面设有待办事项与月度计划栏，适合摆放在书桌与办公位。',
-    whatIsItEn:
-      'A dual-sided standing desk calendar featuring monthly illustrations on the front and a clean to-do planner grid on the back.',
+    whatIsIt: '双面印刷立式桌面月历：正面为每月治愈插画与日期格，背面设有待办事项与月度计划栏，适合摆放在书桌与办公位。',
+    whatIsItEn: 'A dual-sided standing desk calendar featuring monthly illustrations on the front and a clean to-do planner grid on the back.',
     material: '300g 哑粉特种纸 + 加厚牛皮纸底座',
     materialEn: '300g Art Card + Rigid Kraft Stand',
     size: '16 × 19 cm（立式双线圈）',
@@ -123,13 +115,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Bags & Storage',
     designer: 'Studio Butter',
     price: 14,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ-hVi5P87vd6QMXPbAO_YFYsnpJ19bQRZgyHI59tOBXZ3PR3DHRHiXhGsB1g9QxsgZDOsGv-SriQ2THX3jFs8-UVlTgA5yJCpYr9bqzAAWqq2gYP4ovntfhkUpsCXjsL2HjXYHSRjcXHcf7hJ3BnEiny-KmYxP5KjvtgEN7jbU82GPTU7UFJ9qg3vx1J7pV8h5jENm2In2R_sk44x1h3YvGuEL5fmXE04qroJAXkp9I74o6If2JVbxdt0VhhM',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZQBe7S5oZI9OtXiVcwcX95SHpW87pcUcH9NyfatqDRYyT-ghTGwkGK-u612OkzRN_esCsODc_8u1xbHpwFAPS1MROArBYybq-chdKzasW-DgBRNUdo0QoaKAHjNICszENftfA0_j14HgN0LK7AV4K5JdfJODGT6ba6yVCukkDWoCynBwZI6oIc9UHiR1c9_zVGTK1mG_80Q2JGX0yi-7o85ONq2IkZHViXCuBqjJeeej2Qxkovq0YaXcVGDW6',
     desc: '双层分类内页防折痕，轻松收纳试卷、合同与手账贴纸。',
     descEn: 'Dual-pocket crease-resistant folder for notes, documents, and sticker sheets.',
-    whatIsIt:
-      'A4 尺寸双夹层 PP 资料袋，防水防污，适合分类整理课堂讲义、工作合同、票据或全套手账贴纸。',
-    whatIsItEn:
-      'An A4 dual-pocket waterproof PP document folder designed to keep lecture notes, contracts, and sticker sheets neat and crease-free.',
+    whatIsIt: 'A4 尺寸双夹层 PP 资料袋，防水防污，适合分类整理课堂讲义、工作合同、票据或全套手账贴纸。',
+    whatIsItEn: 'An A4 dual-pocket waterproof PP document folder designed to keep lecture notes, contracts, and sticker sheets neat and crease-free.',
     material: '0.2mm 环保磨砂 PP 材质',
     materialEn: '0.2mm Matte Eco PP',
     size: '22 × 31 cm（标准 A4）',
@@ -150,13 +140,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Accessories',
     designer: 'Mochi Bear IP',
     price: 15,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6Hd1scNpNQI-I95iIYQ96Xnwc1wHNwVVYKuxyMZUesIL3YhQ1q_M7coxNsbbh0gzpQGa8SvA5MQI9xbB7Gvj4TEinfBu1iADAy-aQwhRqeRCYMSLVBDy67dg5zUPkHXQF4jFLyNsHsaJvg9C50SwPmStmof485jFznX5EjU3FDZC3Cq2hhnP5Wbxv68NGleDqWaaE4LaIEfu1GJ3tokIop1qVRmxC_636E3Z-ByghuWypv0_z7PaFQfA',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCV33EgOa813JmF3ujZpaE08pLtJEWm1pZs8J17Xdt_XslHLnaZWBrbqOswWnIsNrnEnk1gP_-gxex35ny1OJs3pyij4V_tU_rRKzJAr6fglCAw13nq9w07xXgIJlNW7r2PZGQhk39TOSn5m6Qk4BBcuZhD88Nw5kdM9HxSSjPkriSUenimgm2KWtbxLwsKkv7TEOm5BVjnyn-aI3L9RYg-dEa1g8YfvOhAztlyQk0nUr6zek5WlCkyLQ8',
     desc: '强力隐形磁铁吸附稳固，装点冰箱与桌面洞洞板。',
     descEn: 'Strong concealed magnet to brighten fridges, lockers, and desk pegboards.',
-    whatIsIt:
-      '内嵌强力钕磁铁的立体异形亚克力磁贴，可牢牢吸住明信片、购物清单与拍立得照片，不滑落。',
-    whatIsItEn:
-      'A die-cut acrylic fridge magnet with an embedded neodymium magnet strong enough to hold postcards, notes, and polaroids.',
+    whatIsIt: '内嵌强力钕磁铁的立体异形亚克力磁贴，可牢牢吸住明信片、购物清单与拍立得照片，不滑落。',
+    whatIsItEn: 'A die-cut acrylic fridge magnet with an embedded neodymium magnet strong enough to hold postcards, notes, and polaroids.',
     material: '3mm 亚克力 + 内嵌强力磁铁',
     materialEn: '3mm Acrylic + Embedded Magnet',
     size: '约 5.0 × 5.2 cm',
@@ -177,13 +165,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Accessories',
     designer: 'Mochi Bear IP',
     price: 22,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBOVGWJKPqdYV2Hycc0PzEFMJ8-YgZJTR92MV8vYIMdk1FZn_qMVWzxf6arbwc1ffHDJ7thItegVjMo_QWm1hILBxhAx3c-oxQ_4cG_Fsvvku5rycVAidhmjzQepfBgbTfJVxptKMoaerijCdVtnwnO8SiDbk_i9mhZ0k8xd3qwP8KXldLYqRqYwB8Ir-LiOyDWQKTc5wqJvoZm0KnAsr4pUMkVvEY5SmIDHxvF2z_bKuW3ezSghyrs8A',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA-6V82fF_DiBq-VHNDLzqaW9SGwbWS8JnklcSr-R4iS0k0fHioWpiRONFSYDN2wvTa8BjllASGAd-7lj7zcbx7l2Sl9Rvlyb7bz54zGdk89MScaqzzvs-Ycq5iu3TuIwIITQQUI2FH9tjjJwidanD7y7EwuTsLY280Qp32iG3Cj0ktq4alngGKhAh1HAfBNBrJ8WmTgKNSxfT3YXpFjOiCDXQZK6pKYVNx7CiCEHAIkga8FjCLdffJTQ',
     desc: '60cm 顺滑伸缩易拉扣，保护学生证、门禁卡与公交卡。',
     descEn: 'Smooth 60cm retractable reel to protect student IDs, access & transit cards.',
-    whatIsIt:
-      '滑盖式硬壳卡套搭配 60cm 伸缩易拉扣与挂绳扣环，刷门禁或搭 MRT/LRT 时一拉即刷，无需摘下卡套。',
-    whatIsItEn:
-      'A slide-open hard ID card case with a 60cm retractable reel—tap access gates or transit readers smoothly without unclipping.',
+    whatIsIt: '滑盖式硬壳卡套搭配 60cm 伸缩易拉扣与挂绳扣环，刷门禁或搭 MRT/LRT 时一拉即刷，无需摘下卡套。',
+    whatIsItEn: 'A slide-open hard ID card case with a 60cm retractable reel—tap access gates or transit readers smoothly without unclipping.',
     material: 'ABS 硬壳卡套 + 尼龙伸缩绳',
     materialEn: 'ABS Hard Case + Nylon Reel',
     size: '标准卡槽 8.5 × 5.4 cm（伸缩 60 cm）',
@@ -205,13 +191,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'Studio Butter',
     price: 10,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsBEjA3jHkGeeqVDdqCUfN-BW9ASmuKjIMKgeKUy3oPaEgSG0SsXTMSYeg7lTclVF2zpFNkAuIcHB45pr5LL-srRX8c6UWGvBZ1uU6fyGTgEJ42AQEyMVxI0iHjeFrRsRVJ2NJyCpsFC7kLGKeG88Qacl-wipmm2Xh1B-qYnDuHTf_TlsEwYK29vmmBEiHcFVHymnsJB6XQ9OCP_VwNFAJlSevdUo1X8ScjQqebEe4YeZipOdP0vo4lB5p_j5g',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCcJMKiFnDBJFAKbB_70LhTL5VgXfRZtrU__mpGS9W-KAGgsxLprjZxVrUfd5tAoLcCYbpmQdYp3TXgWQCypRxHyEfm0X312GNAok8yZF89WtVH59vxaWxvVw5JUIRDyB9_WI8n02qkh-Hs-Bkw32ylMa0jxflGF8DV1Yj57MfTKsCSH-ilhbcWyLjBWzCmc_ZK33Bt4wlF9m1bUV2fJCThSY_OBAImNFhgBYESrJbPFu16aTOWUTpiEC-XgUBv',
     desc: '可重复粘贴不留残胶，书写顺滑不透墨。',
     descEn: 'Repositionable residue-free adhesive with smooth bleed-resistant paper.',
-    whatIsIt:
-      '每本 50 张的方形可撕自粘便签本，100g 顺滑纸面适配中性笔、圆珠笔与荧光笔，贴在屏幕边或课本上做重点提醒。',
-    whatIsItEn:
-      'A 50-sheet repositionable sticky note pad made with 100g smooth paper—ideal for textbook margins, monitor reminders, and journaling.',
+    whatIsIt: '每本 50 张的方形可撕自粘便签本，100g 顺滑纸面适配中性笔、圆珠笔与荧光笔，贴在屏幕边或课本上做重点提醒。',
+    whatIsItEn: 'A 50-sheet repositionable sticky note pad made with 100g smooth paper—ideal for textbook margins, monitor reminders, and journaling.',
     material: '100g 优质书写纸 + 环保水溶性背胶',
     materialEn: '100g Smooth Paper + Clean Adhesive',
     size: '8.0 × 8.0 cm（50 张/本）',
@@ -232,13 +216,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'LUMAA & Friends',
     price: 12,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsBEjA3jHkGeeqVDdqCUfN-BW9ASmuKjIMKgeKUy3oPaEgSG0SsXTMSYeg7lTclVF2zpFNkAuIcHB45pr5LL-srRX8c6UWGvBZ1uU6fyGTgEJ42AQEyMVxI0iHjeFrRsRVJ2NJyCpsFC7kLGKeG88Qacl-wipmm2Xh1B-qYnDuHTf_TlsEwYK29vmmBEiHcFVHymnsJB6XQ9OCP_VwNFAJlSevdUo1X8ScjQqebEe4YeZipOdP0vo4lB5p_j5g',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCcJMKiFnDBJFAKbB_70LhTL5VgXfRZtrU__mpGS9W-KAGgsxLprjZxVrUfd5tAoLcCYbpmQdYp3TXgWQCypRxHyEfm0X312GNAok8yZF89WtVH59vxaWxvVw5JUIRDyB9_WI8n02qkh-Hs-Bkw32ylMa0jxflGF8DV1Yj57MfTKsCSH-ilhbcWyLjBWzCmc_ZK33Bt4wlF9m1bUV2fJCThSY_OBAImNFhgBYESrJbPFu16aTOWUTpiEC-XgUBv',
     desc: '高粘防水哑光贴纸，适合装饰水杯、手机壳与笔记本。',
     descEn: 'Waterproof matte vinyl stickers for tumblers, phone cases, and journals.',
-    whatIsIt:
-      '整张已做好独立模切的防水 PVC 贴纸，撕下即贴不留白边，耐水洗、防刮擦，贴在保温杯、笔电或行李箱都很稳固。',
-    whatIsItEn:
-      'Pre-cut waterproof matte vinyl stickers ready to peel and stick—scratch-resistant for tumblers, laptops, phone cases, and luggage.',
+    whatIsIt: '整张已做好独立模切的防水 PVC 贴纸，撕下即贴不留白边，耐水洗、防刮擦，贴在保温杯、笔电或行李箱都很稳固。',
+    whatIsItEn: 'Pre-cut waterproof matte vinyl stickers ready to peel and stick—scratch-resistant for tumblers, laptops, phone cases, and luggage.',
     material: '防水哑光 PVC + 可移无痕胶',
     materialEn: 'Waterproof Matte Vinyl',
     size: 'A5 整张（含 12–15 枚独立图案）',
@@ -259,13 +241,11 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'Studio Butter',
     price: 26,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsBEjA3jHkGeeqVDdqCUfN-BW9ASmuKjIMKgeKUy3oPaEgSG0SsXTMSYeg7lTclVF2zpFNkAuIcHB45pr5LL-srRX8c6UWGvBZ1uU6fyGTgEJ42AQEyMVxI0iHjeFrRsRVJ2NJyCpsFC7kLGKeG88Qacl-wipmm2Xh1B-qYnDuHTf_TlsEwYK29vmmBEiHcFVHymnsJB6XQ9OCP_VwNFAJlSevdUo1X8ScjQqebEe4YeZipOdP0vo4lB5p_j5g',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCcJMKiFnDBJFAKbB_70LhTL5VgXfRZtrU__mpGS9W-KAGgsxLprjZxVrUfd5tAoLcCYbpmQdYp3TXgWQCypRxHyEfm0X312GNAok8yZF89WtVH59vxaWxvVw5JUIRDyB9_WI8n02qkh-Hs-Bkw32ylMa0jxflGF8DV1Yj57MfTKsCSH-ilhbcWyLjBWzCmc_ZK33Bt4wlF9m1bUV2fJCThSY_OBAImNFhgBYESrJbPFu16aTOWUTpiEC-XgUBv',
     desc: '100g 护眼米白道林纸，锁线装订可完全平摊书写。',
     descEn: '100g eye-friendly cream paper with Smyth-sewn 180° lay-flat binding.',
-    whatIsIt:
-      '采用裸脊锁线工艺的 A5 手账/课堂笔记本，翻开任意一页都能 180° 完全平摊不弹回，100g 纸张用钢笔或彩笔也不易透墨。',
-    whatIsItEn:
-      'An A5 Smyth-sewn notebook engineered to open completely flat at 180° on every page, with thick 100g cream paper that resists ink bleed.',
+    whatIsIt: '采用裸脊锁线工艺的 A5 手账/课堂笔记本，翻开任意一页都能 180° 完全平摊不弹回，100g 纸张用钢笔或彩笔也不易透墨。',
+    whatIsItEn: 'An A5 Smyth-sewn notebook engineered to open completely flat at 180° on every page, with thick 100g cream paper that resists ink bleed.',
     material: '350g 压纹封面 + 100g 米白道林纸（160 页）',
     materialEn: 'Textured Cover + 100g Cream Paper (160p)',
     size: 'A5（14.8 × 21.0 cm）',

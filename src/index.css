@@ -1,14 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand Palette */
   --color-brand-cream: #FAF3E8;
   --color-brand-butter: #FFF59D;
   --color-brand-blush: #F3B9AA;
   --color-brand-ribbon: #B8293D;
   --color-brand-cocoa: #7A4E42;
 
-  /* Light Scheme */
   --color-light-primary: #960928;
   --color-light-on-primary: #FFFFFF;
   --color-light-primary-container: #B8293D;
@@ -44,7 +42,6 @@
   --color-light-inverse-on-surface: #F7F0E5;
   --color-light-inverse-primary: #FFB3B4;
 
-  /* Dark Scheme */
   --color-dark-primary: #FFB3B4;
   --color-dark-on-primary: #680017;
   --color-dark-primary-container: #B8293D;
@@ -80,14 +77,12 @@
   --color-dark-inverse-on-surface: #333029;
   --color-dark-inverse-primary: #B3253A;
 
-  /* Border Radii */
   --radius-sm: 6px;
   --radius-DEFAULT: 12px;
   --radius-md: 16px;
   --radius-lg: 20px;
   --radius-xl: 28px;
 
-  /* Spacing */
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
   --spacing-gutter-md: 16px;
@@ -96,85 +91,31 @@
   --spacing-section: 64px;
   --spacing-page-margin: 24px;
 
-  /* Typography */
   --font-display: "Alata", "Noto Sans SC", sans-serif;
   --font-headline: "Alata", "Noto Sans SC", sans-serif;
   --font-title: "Instrument Sans", "Noto Sans SC", sans-serif;
   --font-body: "Instrument Sans", "Noto Sans SC", sans-serif;
   --font-label: "Instrument Sans", "Noto Sans SC", sans-serif;
   --font-mono: "Spline Sans Mono", monospace;
-
-  /* Font Sizes & Line Heights */
-  --text-display-lg: 52px;
-  --text-display-lg--line-height: 60px;
-  --text-display-lg--letter-spacing: -0.5px;
-  --text-display-lg--font-weight: 400;
-
-  --text-display-lg-mobile: 32px;
-  --text-display-lg-mobile--line-height: 38px;
-  --text-display-lg-mobile--letter-spacing: -0.25px;
-  --text-display-lg-mobile--font-weight: 400;
-
-  --text-headline-lg: 36px;
-  --text-headline-lg--line-height: 44px;
-  --text-headline-lg--letter-spacing: -0.25px;
-  --text-headline-lg--font-weight: 400;
-
-  --text-headline-lg-mobile: 28px;
-  --text-headline-lg-mobile--line-height: 34px;
-  --text-headline-lg-mobile--letter-spacing: 0px;
-  --text-headline-lg-mobile--font-weight: 400;
-
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 32px;
-  --text-headline-md--letter-spacing: 0px;
-  --text-headline-md--font-weight: 400;
-
-  --text-headline-sm: 20px;
-  --text-headline-sm--line-height: 28px;
-  --text-headline-sm--letter-spacing: 0px;
-  --text-headline-sm--font-weight: 500;
-
-  --text-title-lg: 20px;
-  --text-title-lg--line-height: 28px;
-  --text-title-lg--letter-spacing: 0px;
-  --text-title-lg--font-weight: 600;
-
-  --text-title-md: 16px;
-  --text-title-md--line-height: 24px;
-  --text-title-md--letter-spacing: 0px;
-  --text-title-md--font-weight: 600;
-
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 26px;
-  --text-body-lg--letter-spacing: 0px;
-  --text-body-lg--font-weight: 400;
-
-  --text-body-md: 14px;
-  --text-body-md--line-height: 22px;
-  --text-body-md--letter-spacing: 0px;
-  --text-body-md--font-weight: 400;
-
-  --text-label-lg: 14px;
-  --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.2px;
-  --text-label-lg--font-weight: 600;
-
-  --text-label-sm: 12px;
-  --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.3px;
-  --text-label-sm--font-weight: 500;
-
-  --text-mono-md: 13px;
-  --text-mono-md--line-height: 18px;
-  --text-mono-md--letter-spacing: 0px;
-  --text-mono-md--font-weight: 500;
 }
 
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
+@layer utilities {
+  .text-display-lg { font-size: 52px; line-height: 60px; letter-spacing: -0.5px; font-weight: 400; }
+  .text-display-lg-mobile { font-size: 32px; line-height: 38px; letter-spacing: -0.25px; font-weight: 400; }
+  .text-headline-lg { font-size: 36px; line-height: 44px; letter-spacing: -0.25px; font-weight: 400; }
+  .text-headline-lg-mobile { font-size: 28px; line-height: 34px; letter-spacing: 0px; font-weight: 400; }
+  .text-headline-md { font-size: 24px; line-height: 32px; letter-spacing: 0px; font-weight: 400; }
+  .text-headline-sm { font-size: 22px; line-height: 28px; letter-spacing: 0px; font-weight: 400; }
+  .text-title-lg { font-size: 20px; line-height: 28px; letter-spacing: 0px; font-weight: 600; }
+  .text-title-md { font-size: 16px; line-height: 24px; letter-spacing: 0px; font-weight: 600; }
+  .text-body-lg { font-size: 16px; line-height: 26px; letter-spacing: 0px; font-weight: 400; }
+  .text-body-md { font-size: 14px; line-height: 22px; letter-spacing: 0px; font-weight: 400; }
+  .text-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0.2px; font-weight: 600; }
+  .text-label-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.3px; font-weight: 500; }
+  .text-mono-md { font-size: 13px; line-height: 18px; letter-spacing: 0px; font-weight: 500; }
+}
+
+.material-symbols-outlined {
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -188,17 +129,16 @@
 
 html {
   scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 
 body {
   font-family: "Instrument Sans", "Noto Sans SC", sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.rounded-DEFAULT {
-  border-radius: 12px;
-}
-
-/* 1. Button & Card Hover: -2px lift, deeper shadow, ~8% darker bg, 1500ms ease-out */
+/* 1. Button & Card Hover */
 .lumaa-hover-card {
   transition: transform 1500ms ease-out, box-shadow 1500ms ease-out, background-color 1500ms ease-out, filter 1500ms ease-out;
   cursor: pointer;
@@ -206,17 +146,17 @@ body {
 .lumaa-hover-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -10px rgba(122, 78, 66, 0.18);
-  filter: brightness(0.92);
+  filter: brightness(0.96);
 }
 
 .lumaa-hover-btn {
-  transition: transform 1500ms ease-out, box-shadow 1500ms ease-out, filter 1500ms ease-out;
+  transition: transform 300ms ease-out, box-shadow 300ms ease-out, filter 300ms ease-out;
   cursor: pointer;
 }
 .lumaa-hover-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 22px -6px rgba(150, 9, 40, 0.28);
-  filter: brightness(0.92);
+  filter: brightness(0.95);
 }
 
 /* 2. Dropdown Menu */
@@ -234,15 +174,11 @@ body {
 
 /* 3. Magnetic Button */
 .lumaa-magnetic {
-  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 1500ms ease-out, filter 1500ms ease-out;
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 300ms ease-out, filter 300ms ease-out;
   will-change: transform;
 }
 
 /* 4. Dark Grid Spotlight */
-.spotlight-grid {
-  --mouse-x: -500px;
-  --mouse-y: -500px;
-}
 .spotlight-card {
   position: relative;
   background: linear-gradient(145deg, rgba(44, 42, 35, 0.92) 0%, rgba(30, 27, 21, 0.98) 100%);
@@ -359,24 +295,14 @@ body {
 }
 .ppt-slide {
   scroll-margin-top: 68px;
-  opacity: 0.35;
-  transform: translateY(34px) scale(0.97);
+  opacity: 0.45;
+  transform: translateY(28px) scale(0.98);
   transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center top;
 }
 .ppt-slide.is-slide-active {
   opacity: 1;
   transform: translateY(0) scale(1);
-}
-#ppt-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  z-index: 60;
-  background: linear-gradient(90deg, #960928 0%, #E11D48 50%, #F59E0B 100%);
-  transition: width 120ms ease-out, opacity 220ms ease-out;
-  pointer-events: none;
 }
 .ppt-rail-dot {
   transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 240ms ease-out, width 240ms ease-out;
@@ -387,8 +313,7 @@ body {
   transform: scale(1.08);
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal-item,
-  .ppt-slide {
+  .reveal-item, .ppt-slide {
     opacity: 1;
     transform: none;
     transition: none;
@@ -404,8 +329,8 @@ body {
 
 /* 7. Sticky Navbar */
 .site-navbar {
-  height: 68px;
-  background-color: rgba(255, 248, 239, 0.72);
+  height: 56px;
+  background-color: rgba(255, 248, 239, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transform: translateZ(0);
@@ -413,23 +338,43 @@ body {
   transition: background-color 220ms ease-out, box-shadow 220ms ease-out;
 }
 .site-navbar.is-sticky {
-  height: 68px;
-  background-color: rgba(255, 255, 255, 0.86);
+  height: 56px;
+  background-color: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 20px -4px rgba(30, 27, 21, 0.08);
+}
+@media (min-width: 1024px) {
+  .site-navbar,
+  .site-navbar.is-sticky {
+    height: 68px;
+  }
 }
 
 /* 9. Back to top */
 .back-to-top {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
   transition: opacity 250ms ease-out, transform 250ms ease-out, box-shadow 250ms ease-out;
-  z-index: 40;
+  z-index: 35;
+}
+@media (min-width: 640px) {
+  .back-to-top {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+.back-to-top.is-above-sticky-cta {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .back-to-top.is-above-sticky-cta {
+    bottom: 24px;
+  }
 }
 .back-to-top.is-shown {
   opacity: 1;
@@ -460,7 +405,7 @@ body {
   background: linear-gradient(135deg, #FFF59D 0%, #FFDF99 55%, #FFC4B4 100%);
 }
 
-/* Frosted Glass Page Transition & Blur-Up View Reveal */
+/* Frosted Glass Page Transition */
 .lumaa-glass-loader {
   background-color: rgba(255, 248, 239, 0.72);
   backdrop-filter: blur(18px);
@@ -497,8 +442,8 @@ body {
   animation: lumaaPrimaryBreath 1600ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 .lumaa-secondary-muted {
-  opacity: 0.72;
-  filter: saturate(0.72);
+  opacity: 0.8;
+  filter: saturate(0.8);
   transition: opacity 220ms ease-out, filter 220ms ease-out, transform 220ms ease-out, box-shadow 220ms ease-out;
 }
 .lumaa-secondary-muted:hover,
@@ -506,8 +451,9 @@ body {
   opacity: 1;
   filter: saturate(1);
 }
+
 .view-stage {
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .view-stage.is-blurring {
   opacity: 0.22;
@@ -556,49 +502,20 @@ body {
   transform: translate(0, 0);
 }
 
-/* Smooth IP & Filter Transition */
-.ip-chip,
-.price-chip,
-.cat-chip,
-.filter-chip {
+/* Filter chips & catalog slide animations */
+.ip-chip, .price-chip, .cat-chip, .filter-chip {
   transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out;
 }
-.ip-chip:active,
-.price-chip:active,
-.cat-chip:active,
-.filter-chip:active {
+.ip-chip:active, .price-chip:active, .cat-chip:active, .filter-chip:active {
   transform: scale(0.96);
 }
-.lumaa-catalog-grid {
-  transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.lumaa-catalog-grid.is-switching-left {
-  opacity: 0;
-  transform: translateX(-28px);
-}
-.lumaa-catalog-grid.is-switching-right {
-  opacity: 0;
-  transform: translateX(28px);
-}
 @keyframes lumaaSlideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(26px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 @keyframes lumaaSlideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-26px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-26px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 .lumaa-slide-in-right {
   animation: lumaaSlideInRight 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -607,28 +524,31 @@ body {
   animation: lumaaSlideInLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Draggable IP Series Card Parabolic Snap-Back & Bounce */
+/* Draggable IP Series Card */
 .ip-drag-card {
   position: relative;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
+  touch-action: pan-y;
   will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ip-drag-card {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
 }
 .ip-drag-card.is-dragging {
   cursor: grabbing;
   z-index: 30;
   transition: none !important;
-  transition-delay: 0ms !important;
   box-shadow: 0 26px 52px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 223, 153, 0.35);
 }
 .ip-drag-card.is-returning {
   z-index: 25;
   transition: none !important;
-  transition-delay: 0ms !important;
 }
 
-/* Parabolic Fly-to-Cart / Wishlist & Jelly Badge Bounce */
+/* Jelly Bounce & Parabolic Fly Clone */
 @keyframes lumaaJellyPop {
   0%   { transform: scale(1, 1); }
   25%  { transform: scale(1.42, 0.7); }
@@ -697,4 +617,59 @@ body {
 }
 .lumaa-neighbor-recoil {
   animation: lumaaNeighborRecoil 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Mobile Slide-Out Navigation Drawer */
+.mobile-nav-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  background-color: rgba(30, 27, 21, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-nav-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-nav-panel {
+  transform: translateX(-100%);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.mobile-nav-backdrop.is-open .mobile-nav-panel {
+  transform: translateX(0);
+}
+.mobile-nav-item {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 260ms ease-out, transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease-out;
+}
+.mobile-nav-backdrop.is-open .mobile-nav-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+
+/* Mobile brand artwork and product search */
+.mobile-brand-search {
+  background: #FAF2E8;
+}
+.mobile-brand-artwork {
+  max-height: 116px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.mobile-product-search {
+  min-height: 46px;
+  box-shadow: 0 4px 14px rgba(122, 78, 66, 0.07);
+}
+.mobile-product-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+@media (max-width: 360px) {
+  .mobile-brand-artwork { max-height: 100px; }
+  .mobile-product-search { padding-left: 12px; padding-right: 10px; }
+  .mobile-product-search button { padding-left: 12px; padding-right: 12px; }
 }

@@ -1,19 +1,37 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getText } from '../data/i18n';
+import { I18N } from '../data/i18n';
 import { BESTSELLER_IDS, LUMAA_LOGO_URL, PRODUCTS } from '../data/products';
-import { Language, PageView } from '../types/lumaa';
-import { smoothScrollToY, triggerJellyPop } from '../utils/flyAnimation';
+import type { Lang, PageView } from '../types';
+import { smoothScrollToY, triggerJellyPop } from '../utils/animations';
 import { ProductCard } from './ProductCard';
+import {
+  FacebookIcon,
+  InstagramIcon,
+  TelegramIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+  XhsIcon,
+} from './SocialIcons';
 
 interface HomeViewProps {
-  lang: Language;
+  lang: Lang;
   wishlist: string[];
   onNavigate: (view: PageView) => void;
-  onJumpIp: (ipName: string) => void;
-  onOpenDetail: (id: string, imgEl: HTMLImageElement | null) => void;
-  onAddCart: (id: string, sourceEl: HTMLElement) => void;
-  onToggleWish: (id: string, sourceEl: HTMLElement) => void;
+  onJumpToIp: (ip: string) => void;
+  onOpenDetail: (id: string) => void;
+  onAddToCart: (id: string) => void;
+  onToggleWishlist: (id: string) => void;
+  isMobile: boolean;
 }
+
+const MOBILE_BESTSELLER_IDS = ['ak-01', 'tb-03', 'cl-04', 'nb-10'];
+
+const MOTTOS = [
+  'CARRY A SMILE ♡',
+  'MOCHI BEAR SAYS HI ♡',
+  '100% ORIGINAL IP ♡',
+  'FREE MY SHIPPING RM50+ ♡',
+];
 
 const SLIDE_IDS = [
   { id: 'hero', label: '01 Hero' },
@@ -24,52 +42,82 @@ const SLIDE_IDS = [
   { id: 'home-socials', label: '06 Socials' },
 ];
 
-const MOTTOS = [
-  'CARRY A SMILE ♡',
-  'MOCHI BEAR SAYS HI ♡',
-  '100% ORIGINAL IP ♡',
-  'FREE MY SHIPPING RM50+ ♡',
-];
-
 export const HomeView: React.FC<HomeViewProps> = ({
   lang,
   wishlist,
   onNavigate,
-  onJumpIp,
+  onJumpToIp,
   onOpenDetail,
-  onAddCart,
-  onToggleWish,
+  onAddToCart,
+  onToggleWishlist,
+  isMobile,
 }) => {
-  const t = (key: Parameters<typeof getText>[1]) => getText(lang, key);
-
+  const dict = I18N[lang];
   const [activeSlide, setActiveSlide] = useState('hero');
-  const [scrollPct, setScrollPct] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mottoIdx, setMottoIdx] = useState(0);
-  const [logoImgFailed, setLogoImgFailed] = useState(false);
 
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const heroLogoCardRef = useRef<HTMLDivElement | null>(null);
-  const heroLogoImgRef = useRef<HTMLImageElement | null>(null);
-  const heroLogoPillRef = useRef<HTMLSpanElement | null>(null);
-  const heroGroupPillRef = useRef<HTMLSpanElement | null>(null);
-  const heroCtaRef = useRef<HTMLButtonElement | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const logoCardRef = useRef<HTMLDivElement>(null);
+  const logoImgRef = useRef<HTMLImageElement>(null);
+  const logoPillRef = useRef<HTMLSpanElement>(null);
+  const groupPillRef = useRef<HTMLSpanElement>(null);
+  const parallaxBgRef = useRef<HTMLDivElement>(null);
+  const parallaxMidRef = useRef<HTMLDivElement>(null);
+  const parallaxFgRef = useRef<HTMLDivElement>(null);
 
-  const bestsellers = BESTSELLER_IDS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(
-    Boolean
-  ) as typeof PRODUCTS;
+  const bestsellerIds = isMobile ? MOBILE_BESTSELLER_IDS : BESTSELLER_IDS;
+  const bestsellers = bestsellerIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-  // PPT progress bar & active slide observer & reveal items
+  // Scroll progress bar & Hero 3-layer parallax
   useEffect(() => {
-    const updateProgress = () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId: number | null = null;
+
+    const update = () => {
+      rafId = null;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
-      setScrollPct(pct);
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
+      setScrollProgress(pct);
 
+      const isDesktop = window.innerWidth >= 1024;
+      const clamped = Math.min(window.scrollY, 720);
+      const layers = [
+        { el: parallaxBgRef.current, speed: 0.3, desktopOnly: false },
+        { el: parallaxMidRef.current, speed: 0.7, desktopOnly: true },
+        { el: parallaxFgRef.current, speed: 1.5, desktopOnly: true },
+      ];
+      layers.forEach(({ el, speed, desktopOnly }) => {
+        if (!el) return;
+        if (reducedMotion.matches || (desktopOnly && !isDesktop)) {
+          el.style.transform = '';
+          return;
+        }
+        const offset = (1 - speed) * clamped * 0.35;
+        el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+      });
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // PPT Slides & Reveal Items IntersectionObserver
+  useEffect(() => {
     const root = rootRef.current;
-    if (!root) return () => window.removeEventListener('scroll', updateProgress);
+    if (!root) return;
 
     const revealEls = root.querySelectorAll('.reveal-item');
     const revealObs = new IntersectionObserver(
@@ -77,18 +125,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
         let batchIdx = 0;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            (entry.target as HTMLElement).style.transitionDelay = `${batchIdx * 90}ms`;
-            entry.target.classList.add('is-visible');
+            const el = entry.target as HTMLElement;
+            el.style.transitionDelay = `${batchIdx * 90}ms`;
+            el.classList.add('is-visible');
             batchIdx++;
-            obs.unobserve(entry.target);
+            obs.unobserve(el);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => revealObs.observe(el));
 
-    const slides = Array.from(root.querySelectorAll('.ppt-slide'));
+    const slides = root.querySelectorAll('.ppt-slide');
     const slideObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -102,85 +151,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
           }
         });
       },
-      { threshold: 0.22, rootMargin: '-8% 0px -12% 0px' }
+      { threshold: 0.2, rootMargin: '-8% 0px -12% 0px' }
     );
     slides.forEach((s) => slideObs.observe(s));
 
     return () => {
-      window.removeEventListener('scroll', updateProgress);
       revealObs.disconnect();
       slideObs.disconnect();
     };
   }, []);
 
-  // Layered Hero Parallax (0.3x BG, 0.7x Mid, 1.5x FG)
+  // Draggable IP Cards with smooth continuous parabolic spring return
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const layers = Array.from(root.querySelectorAll('#hero [data-parallax-speed]')) as HTMLElement[];
-    let rafId: number | null = null;
-
-    const update = () => {
-      rafId = null;
-      const reduceMotion = mq.matches;
-      const sy = window.scrollY;
-      layers.forEach((layer) => {
-        if (reduceMotion) {
-          layer.style.transform = '';
-          return;
-        }
-        const speed = Number(layer.getAttribute('data-parallax-speed')) || 1;
-        const clampedScroll = Math.min(sy, 720);
-        const offset = (1 - speed) * clampedScroll * 0.35;
-        layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
-      });
-    };
-
-    const schedule = () => {
-      if (!rafId) rafId = requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    update();
-
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  // Magnetic Hero CTA
-  useEffect(() => {
-    const btn = heroCtaRef.current;
-    if (!btn) return;
-    const onMove = (e: MouseEvent) => {
-      const rect = btn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const dist = Math.hypot(dx, dy);
-      const triggerRadius = Math.max(rect.width, rect.height) / 2 + 80;
-      if (dist < triggerRadius) {
-        const tx = Math.max(-12, Math.min(12, dx * 0.3));
-        const ty = Math.max(-12, Math.min(12, dy * 0.3));
-        btn.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-      } else {
-        btn.style.transform = 'translate3d(0, 0, 0)';
-      }
-    };
-    window.addEventListener('mousemove', onMove);
-    return () => window.removeEventListener('mousemove', onMove);
-  }, []);
-
-  // Draggable Popular IP Cards with Parabolic Spring Return + Dark Grid Spotlight
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const cards = Array.from(root.querySelectorAll('.ip-drag-card')) as HTMLElement[];
-    const cleanups: (() => void)[] = [];
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.ip-drag-card'));
+    const cleanups: Array<() => void> = [];
 
     cards.forEach((card) => {
       let dragging = false;
@@ -197,7 +183,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
       let springRafId: number | null = null;
 
       const applyTransform = (x: number, y: number, rot: number, scale: number) => {
-        card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(
+          2
+        )}deg) scale(${scale.toFixed(3)})`;
       };
 
       const onWindowMove = (e: PointerEvent) => {
@@ -275,7 +263,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
       };
 
       const onPointerDown = (e: PointerEvent) => {
-        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.pointerType !== 'mouse') return;
+        if (e.button !== 0) return;
         if ((e.target as HTMLElement).closest('button, a')) return;
         e.preventDefault();
         if (springRafId) {
@@ -298,9 +287,25 @@ export const HomeView: React.FC<HomeViewProps> = ({
         window.addEventListener('pointercancel', onWindowUp);
       };
 
+      const onMouseMoveSpotlight = (e: MouseEvent) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--card-mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--card-mouse-y', `${e.clientY - rect.top}px`);
+      };
+
+      const onMouseLeaveSpotlight = () => {
+        card.style.setProperty('--card-mouse-x', '-500px');
+        card.style.setProperty('--card-mouse-y', '-500px');
+      };
+
       card.addEventListener('pointerdown', onPointerDown);
+      card.addEventListener('mousemove', onMouseMoveSpotlight);
+      card.addEventListener('mouseleave', onMouseLeaveSpotlight);
+
       cleanups.push(() => {
         card.removeEventListener('pointerdown', onPointerDown);
+        card.removeEventListener('mousemove', onMouseMoveSpotlight);
+        card.removeEventListener('mouseleave', onMouseLeaveSpotlight);
         window.removeEventListener('pointermove', onWindowMove);
         window.removeEventListener('pointerup', onWindowUp);
         window.removeEventListener('pointercancel', onWindowUp);
@@ -308,52 +313,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
       });
     });
 
-    // Spotlight on IP cards
-    const ipSection = root.querySelector('#home-ip-series');
-    const onIpMove = (e: Event) => {
-      const me = e as MouseEvent;
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--card-mouse-x', `${me.clientX - rect.left}px`);
-        card.style.setProperty('--card-mouse-y', `${me.clientY - rect.top}px`);
-      });
-    };
-    const onIpLeave = () => {
-      cards.forEach((card) => {
-        card.style.setProperty('--card-mouse-x', '-500px');
-        card.style.setProperty('--card-mouse-y', '-500px');
-      });
-    };
-    ipSection?.addEventListener('mousemove', onIpMove);
-    ipSection?.addEventListener('mouseleave', onIpLeave);
-
-    return () => {
-      cleanups.forEach((fn) => fn());
-      ipSection?.removeEventListener('mousemove', onIpMove);
-      ipSection?.removeEventListener('mouseleave', onIpLeave);
-    };
+    return () => cleanups.forEach((fn) => fn());
   }, []);
 
   const triggerLogoReaction = (clientX?: number, clientY?: number) => {
-    setMottoIdx((idx) => (idx + 1) % MOTTOS.length);
+    setMottoIdx((prev) => (prev + 1) % MOTTOS.length);
 
-    if (heroLogoPillRef.current) {
-      heroLogoPillRef.current.classList.remove('lumaa-pill-pop');
-      void heroLogoPillRef.current.offsetWidth;
-      heroLogoPillRef.current.classList.add('lumaa-pill-pop');
+    if (logoPillRef.current) {
+      logoPillRef.current.classList.remove('lumaa-pill-pop');
+      void logoPillRef.current.offsetWidth;
+      logoPillRef.current.classList.add('lumaa-pill-pop');
     }
-    if (heroGroupPillRef.current) {
-      heroGroupPillRef.current.classList.remove('lumaa-neighbor-recoil');
-      void heroGroupPillRef.current.offsetWidth;
-      heroGroupPillRef.current.classList.add('lumaa-neighbor-recoil');
+    if (groupPillRef.current) {
+      groupPillRef.current.classList.remove('lumaa-neighbor-recoil');
+      void groupPillRef.current.offsetWidth;
+      groupPillRef.current.classList.add('lumaa-neighbor-recoil');
     }
-    if (heroLogoImgRef.current) triggerJellyPop(heroLogoImgRef.current);
+    triggerJellyPop(logoImgRef.current);
 
-    const card = heroLogoCardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const originX = clientX || rect.left + rect.width / 2;
-    const originY = clientY || rect.top + rect.height / 2;
+    const rect = logoCardRef.current?.getBoundingClientRect();
+    const originX = clientX || (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
+    const originY = clientY || (rect ? rect.top + rect.height / 2 : window.innerHeight / 2);
     const icons = ['♡', '✦', '✿', '♡', '★'];
     const colors = ['#960928', '#D97706', '#E11D48', '#805347', '#960928'];
     icons.forEach((char, i) => {
@@ -373,23 +353,37 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div ref={rootRef} id="home-view" className="view-stage">
-      {/* PPT Progress Bar */}
-      <div id="ppt-progress-bar" aria-hidden="true" style={{ width: `${scrollPct.toFixed(1)}%`, opacity: 1 }} />
+      {/* Slide Progress Bar */}
+      <div
+        id="ppt-progress-bar"
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          height: '3px',
+          width: `${scrollProgress.toFixed(1)}%`,
+          zIndex: 60,
+          background: 'linear-gradient(90deg, #960928 0%, #E11D48 50%, #F59E0B 100%)',
+          transition: 'width 120ms ease-out',
+          pointerEvents: 'none',
+        }}
+      />
 
-      {/* Slide Navigation Rail */}
+      {/* Right Slide Rail */}
       <nav
         id="ppt-slide-rail"
         aria-label="Slide Navigation"
         className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-2.5 px-2.5 py-3 rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/40 shadow-sm"
       >
-        {SLIDE_IDS.map((slide) => (
+        {SLIDE_IDS.map((s) => (
           <button
-            key={slide.id}
+            key={s.id}
             type="button"
-            aria-current={activeSlide === slide.id ? 'true' : 'false'}
-            aria-label={slide.label}
+            aria-current={activeSlide === s.id ? 'true' : 'false'}
+            aria-label={s.label}
             onClick={() => {
-              const target = document.getElementById(slide.id);
+              const target = document.getElementById(s.id);
               if (!target) return;
               const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 68);
               smoothScrollToY(y, 560);
@@ -397,7 +391,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             className="ppt-rail-btn group flex items-center gap-2 cursor-pointer"
           >
             <span className="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] text-light-on-surface bg-light-surface-container-lowest px-2 py-0.5 rounded-full border border-light-outline-variant/40 shadow-sm whitespace-nowrap">
-              {slide.label}
+              {s.label}
             </span>
             <span className="ppt-rail-dot w-2.5 h-2 rounded-full bg-light-outline-variant/80" />
           </button>
@@ -407,170 +401,281 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* SECTION 1: HERO BRAND SHOWCASE */}
       <section
         id="hero"
-        className="ppt-slide is-slide-active relative overflow-hidden lumaa-hero-gradient border-b border-light-outline-variant/30 py-14 lg:py-20"
+        className={`ppt-slide is-slide-active relative overflow-hidden lumaa-hero-gradient border-b border-light-outline-variant/30 ${
+          isMobile ? 'py-6' : 'py-14 lg:py-20'
+        }`}
       >
         {/* Parallax Background Layer (0.3x) */}
         <div
-          data-parallax-speed="0.3"
+          ref={parallaxBgRef}
           aria-hidden="true"
           className="lumaa-parallax-layer pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <div
-            className="absolute -top-24 -left-20 w-[420px] h-[420px] rounded-full opacity-45"
+            className="absolute -top-24 -left-20 w-[320px] sm:w-[420px] h-[320px] sm:h-[420px] rounded-full opacity-45"
             style={{ background: 'radial-gradient(circle, rgba(255, 223, 153, 0.65) 0%, transparent 70%)' }}
           />
           <div
-            className="absolute -bottom-28 right-[10%] w-[520px] h-[520px] rounded-full opacity-40"
+            className="absolute -bottom-28 right-[10%] w-[360px] sm:w-[520px] h-[360px] sm:h-[520px] rounded-full opacity-40"
             style={{ background: 'radial-gradient(circle, rgba(243, 185, 170, 0.6) 0%, transparent 70%)' }}
           />
         </div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          {/* Parallax Midground Layer (0.7x) */}
-          <div data-parallax-speed="0.7" className="lumaa-parallax-layer lg:col-span-7 flex flex-col gap-gutter-lg reveal-item is-visible">
-            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/60 shadow-sm">
-              <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
-                auto_awesome
-              </span>
-              <span className="font-label text-label-sm text-light-secondary">{t('hero_badge')}</span>
-            </div>
-
-            <h1
-              className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface tracking-tight text-balance"
-              dangerouslySetInnerHTML={{ __html: t('hero_title') }}
-            />
-
-            <p
-              className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty"
-              dangerouslySetInnerHTML={{ __html: t('hero_desc') }}
-            />
-
-            <div className="flex flex-wrap items-center gap-gutter-md pt-2">
-              <button
-                ref={heroCtaRef}
-                type="button"
-                onClick={() => onNavigate('merch')}
-                className="lumaa-magnetic lumaa-hover-btn lumaa-primary-breath inline-flex items-center gap-2 px-7 py-3.5 rounded-full lumaa-ribbon-gradient text-light-on-primary shadow-md cursor-pointer"
+        {isMobile ? (
+          <div className="relative z-10 max-w-[1200px] mx-auto px-3.5 flex flex-col gap-5">
+            {/* Top Compact Mobile Brand Showcase Card */}
+            <div className="reveal-item is-visible">
+              <div
+                ref={logoCardRef}
+                role="button"
+                tabIndex={0}
+                aria-label="LUMAA LIFE Interactive Logo"
+                onClick={(e) => triggerLogoReaction(e.clientX, e.clientY)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerLogoReaction();
+                  }
+                }}
+                className="lumaa-logo-card relative rounded-xl lumaa-butter-gradient p-2.5 shadow-md border border-light-outline-variant/50"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  storefront
-                </span>
-                <span className="font-label text-label-lg">{t('hero_cta_merch')}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('socials')}
-                className="lumaa-hover-btn lumaa-secondary-muted inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">
-                  local_shipping
-                </span>
-                <span className="font-label text-label-lg">{t('hero_cta_track')}</span>
-              </button>
-            </div>
-
-            {/* Key Brand Promises */}
-            <div className="grid grid-cols-3 gap-gutter-md pt-4 border-t border-light-outline-variant/40 max-w-xl">
-              <div>
-                <p className="font-title text-title-lg text-light-primary tabular-nums">{t('promise_1_title')}</p>
-                <p className="font-body text-body-md text-light-on-surface-variant">{t('promise_1_desc')}</p>
-              </div>
-              <div>
-                <p className="font-title text-title-lg text-light-primary tabular-nums">{t('promise_2_title')}</p>
-                <p className="font-body text-body-md text-light-on-surface-variant">{t('promise_2_desc')}</p>
-              </div>
-              <div>
-                <p className="font-title text-title-lg text-light-primary tabular-nums">{t('promise_3_title')}</p>
-                <p className="font-body text-body-md text-light-on-surface-variant">{t('promise_3_desc')}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Parallax Foreground Layer (1.5x): Right Brand Showcase Card */}
-          <div data-parallax-speed="1.5" className="lumaa-parallax-layer lg:col-span-5 reveal-item is-visible">
-            <div
-              ref={heroLogoCardRef}
-              id="hero-logo-card"
-              role="button"
-              tabIndex={0}
-              aria-label="LUMAA LIFE Interactive Logo"
-              onMouseMove={(e) => {
-                const card = heroLogoCardRef.current;
-                if (!card) return;
-                const rect = card.getBoundingClientRect();
-                const px = (e.clientX - rect.left) / rect.width - 0.5;
-                const py = (e.clientY - rect.top) / rect.height - 0.5;
-                card.style.transform = `perspective(1000px) rotateX(${(-py * 12).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg) scale(1.015)`;
-              }}
-              onMouseLeave={() => {
-                if (heroLogoCardRef.current) {
-                  heroLogoCardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
-                }
-              }}
-              onClick={(e) => triggerLogoReaction(e.clientX, e.clientY)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  triggerLogoReaction();
-                }
-              }}
-              className="lumaa-logo-card relative rounded-xl lumaa-butter-gradient p-gutter-lg shadow-lg border border-light-outline-variant/50"
-            >
-              <div className="rounded-lg bg-brand-cream p-gutter-lg flex flex-col items-center text-center gap-gutter-md border border-light-outline-variant/30">
-                {logoImgFailed ? (
-                  <div className="w-full max-w-[320px] aspect-square rounded-md bg-brand-butter/50 flex flex-col items-center justify-center gap-2 p-6">
-                    <span className="font-headline text-headline-lg text-light-primary">LUMAA LIFE</span>
-                    <span className="font-label text-label-sm text-light-secondary">Carry a Smile ♡</span>
-                  </div>
-                ) : (
+                <div className="rounded-lg bg-brand-cream px-4 py-3 flex items-center justify-between gap-3 border border-light-outline-variant/30">
                   <img
-                    ref={heroLogoImgRef}
-                    id="hero-logo-img"
+                    ref={logoImgRef}
                     src={LUMAA_LOGO_URL}
                     alt="LUMAA LIFE 品牌官方标志"
                     referrerPolicy="no-referrer"
-                    onError={() => setLogoImgFailed(true)}
-                    className="lumaa-logo-img w-full max-w-[320px] rounded-md object-contain shadow-sm"
+                    className="lumaa-logo-img w-[112px] h-[112px] rounded-md object-contain shadow-sm shrink-0"
                   />
-                )}
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <span
-                    ref={heroLogoPillRef}
-                    id="hero-logo-pill"
-                    className="px-3.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap"
-                  >
-                    {MOTTOS[mottoIdx]}
+                  <div className="flex flex-col items-start gap-2 min-w-0">
+                    <span
+                      ref={logoPillRef}
+                      className="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap"
+                    >
+                      {MOTTOS[mottoIdx]}
+                    </span>
+                    <span
+                      ref={groupPillRef}
+                      className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md whitespace-nowrap"
+                    >
+                      LUMAA GROUP
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile Hero Copy & CTAs */}
+            <div className="flex flex-col gap-3.5 reveal-item is-visible">
+              <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/60 shadow-sm">
+                <span className="material-symbols-outlined text-[15px] text-light-primary shrink-0" aria-hidden="true">
+                  auto_awesome
+                </span>
+                <span className="font-label text-label-sm text-light-secondary">{dict.hero_badge}</span>
+              </div>
+
+              <h1 className="font-headline text-display-lg-mobile text-light-on-surface tracking-tight text-balance">
+                {dict.hero_title_line1}
+                <span className="text-light-primary">{dict.hero_title_brand}</span>
+                {dict.hero_title_line2}
+              </h1>
+
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                {dict.hero_desc_prefix}
+                <strong>{dict.hero_desc_strong}</strong>
+                {dict.hero_desc_suffix}
+              </p>
+
+              <div className="flex flex-col gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('merch')}
+                  className="lumaa-hover-btn lumaa-primary-breath w-full justify-center inline-flex items-center gap-2 px-6 py-3 rounded-full lumaa-ribbon-gradient text-light-on-primary shadow-md cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[19px]" aria-hidden="true">
+                    storefront
                   </span>
-                  <span
-                    ref={heroGroupPillRef}
-                    id="hero-group-pill"
-                    className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md whitespace-nowrap"
-                  >
-                    LUMAA GROUP
+                  <span className="font-label text-label-lg">{dict.hero_cta_merch}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('socials')}
+                  className="lumaa-hover-btn lumaa-secondary-muted w-full justify-center inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[19px] text-light-secondary" aria-hidden="true">
+                    local_shipping
                   </span>
+                  <span className="font-label text-label-lg">{dict.hero_cta_track}</span>
+                </button>
+              </div>
+
+              {/* Key Brand Promises */}
+              <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-light-outline-variant/40">
+                <div>
+                  <p className="font-title text-title-lg text-light-primary tabular-nums">{dict.promise_1_title}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{dict.promise_1_desc}</p>
+                </div>
+                <div>
+                  <p className="font-title text-title-lg text-light-primary tabular-nums">{dict.promise_2_title}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{dict.promise_2_desc}</p>
+                </div>
+                <div>
+                  <p className="font-title text-title-lg text-light-primary tabular-nums">{dict.promise_3_title}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{dict.promise_3_desc}</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="relative z-10 max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            {/* Parallax Midground Layer (0.7x): Left Copy */}
+            <div ref={parallaxMidRef} className="lumaa-parallax-layer lg:col-span-7 flex flex-col gap-gutter-lg reveal-item is-visible">
+              <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/60 shadow-sm">
+                <span className="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">
+                  auto_awesome
+                </span>
+                <span className="font-label text-label-sm text-light-secondary">{dict.hero_badge}</span>
+              </div>
+
+              <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface tracking-tight text-balance">
+                {dict.hero_title_line1}
+                <br className="hidden sm:inline" />
+                <span className="text-light-primary">{dict.hero_title_brand}</span>
+                {dict.hero_title_line2}
+              </h1>
+
+              <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                {dict.hero_desc_prefix}
+                <strong>{dict.hero_desc_strong}</strong>
+                {dict.hero_desc_suffix}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-gutter-md pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('merch')}
+                  className="lumaa-hover-btn lumaa-primary-breath inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full lumaa-ribbon-gradient text-light-on-primary shadow-md cursor-pointer whitespace-nowrap"
+                >
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                    storefront
+                  </span>
+                  <span className="font-label text-label-lg">{dict.hero_cta_merch}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('socials')}
+                  className="lumaa-hover-btn lumaa-secondary-muted inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm cursor-pointer whitespace-nowrap"
+                >
+                  <span className="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">
+                    local_shipping
+                  </span>
+                  <span className="font-label text-label-lg">{dict.hero_cta_track}</span>
+                </button>
+              </div>
+
+              {/* Key Brand Promises */}
+              <div className="grid grid-cols-3 gap-gutter-md pt-4 border-t border-light-outline-variant/40 max-w-xl">
+                <div>
+                  <p className="font-title text-title-lg text-light-primary tabular-nums">{dict.promise_1_title}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{dict.promise_1_desc}</p>
+                </div>
+                <div>
+                  <p className="font-title text-title-lg text-light-primary tabular-nums">{dict.promise_2_title}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{dict.promise_2_desc}</p>
+                </div>
+                <div>
+                  <p className="font-title text-title-lg text-light-primary tabular-nums">{dict.promise_3_title}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{dict.promise_3_desc}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Parallax Foreground Layer (1.5x): Interactive Logo Showcase */}
+            <div ref={parallaxFgRef} className="lumaa-parallax-layer lg:col-span-5 reveal-item is-visible">
+              <div
+                ref={logoCardRef}
+                role="button"
+                tabIndex={0}
+                aria-label="LUMAA LIFE Interactive Logo"
+                onMouseMove={(e) => {
+                  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+                  const el = logoCardRef.current;
+                  if (!el) return;
+                  const rect = el.getBoundingClientRect();
+                  const px = (e.clientX - rect.left) / rect.width - 0.5;
+                  const py = (e.clientY - rect.top) / rect.height - 0.5;
+                  el.style.transform = `perspective(1000px) rotateX(${(-py * 12).toFixed(2)}deg) rotateY(${(
+                    px * 12
+                  ).toFixed(2)}deg) scale(1.015)`;
+                }}
+                onMouseLeave={() => {
+                  if (logoCardRef.current) {
+                    logoCardRef.current.style.transform =
+                      'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+                  }
+                }}
+                onClick={(e) => triggerLogoReaction(e.clientX, e.clientY)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerLogoReaction();
+                  }
+                }}
+                className="lumaa-logo-card relative rounded-xl lumaa-butter-gradient p-gutter-lg shadow-lg border border-light-outline-variant/50"
+              >
+                <div className="rounded-lg bg-brand-cream p-gutter-lg flex flex-col items-center text-center gap-gutter-md border border-light-outline-variant/30">
+                  <img
+                    ref={logoImgRef}
+                    src={LUMAA_LOGO_URL}
+                    alt="LUMAA LIFE 品牌官方标志"
+                    referrerPolicy="no-referrer"
+                    className="lumaa-logo-img w-full max-w-[320px] rounded-md object-contain shadow-sm"
+                  />
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <span
+                      ref={logoPillRef}
+                      className="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap"
+                    >
+                      {MOTTOS[mottoIdx]}
+                    </span>
+                    <span
+                      ref={groupPillRef}
+                      className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md whitespace-nowrap"
+                    >
+                      LUMAA GROUP
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* HOME SECTION 1: FLAGSHIP IP SERIES */}
-      <section id="home-ip-series" className="ppt-slide py-16 lg:py-20 lumaa-dark-gradient text-dark-on-surface">
-        <div className="max-w-[1200px] mx-auto px-gutter-lg">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10 reveal-item">
+      {/* SECTION 2: IP SERIES */}
+      <section
+        id="home-ip-series"
+        className={`ppt-slide ${isMobile ? 'py-10' : 'py-16 lg:py-20'} lumaa-dark-gradient text-dark-on-surface`}
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg">
+          <div className={`flex flex-col md:flex-row md:items-end justify-between gap-gutter-md ${isMobile ? 'mb-6' : 'mb-10'} reveal-item`}>
             <div>
-              <p className="font-label text-label-lg text-dark-tertiary mb-1">{t('home_ip_eyebrow')}</p>
+              <p className="font-label text-label-lg text-dark-tertiary mb-1">{dict.home_ip_eyebrow}</p>
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
-                {t('home_ip_title')}
+                {dict.home_ip_title}
               </h2>
             </div>
-            <p className="font-body text-body-md text-dark-on-surface-variant max-w-md">{t('home_ip_desc')}</p>
+            <p className="font-body text-body-md text-dark-on-surface-variant max-w-md">{dict.home_ip_desc}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-            <article className="spotlight-card ip-drag-card rounded-xl p-gutter-lg border border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md reveal-item">
+          <div className={isMobile ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-3 gap-gutter-lg'}>
+            <article
+              className={`spotlight-card ip-drag-card ${
+                isMobile ? 'rounded-lg p-4 gap-2.5' : 'rounded-xl p-gutter-lg gap-gutter-md'
+              } border border-dark-outline-variant/40 flex flex-col justify-between reveal-item`}
+            >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="px-3 py-1 rounded-full bg-dark-surface-container-high font-mono text-mono-md text-dark-tertiary">
@@ -580,22 +685,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     palette
                   </span>
                 </div>
-                <h3 className="font-title text-title-lg text-dark-on-surface mb-2">{t('home_ip1_title')}</h3>
-                <p className="font-body text-body-md text-dark-on-surface-variant">{t('home_ip1_desc')}</p>
+                <h3 className="font-title text-title-lg text-dark-on-surface mb-2">{dict.home_ip1_title}</h3>
+                <p className="font-body text-body-md text-dark-on-surface-variant">{dict.home_ip1_desc}</p>
               </div>
               <button
                 type="button"
-                onClick={() => onJumpIp('Mochi Bear IP')}
+                onClick={() => onJumpToIp('Mochi Bear IP')}
                 className="self-start inline-flex items-center gap-1.5 font-label text-label-lg text-dark-tertiary hover:underline cursor-pointer"
               >
-                <span>{t('home_ip_cta')}</span>
+                <span>{dict.home_ip_cta}</span>
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
                 </span>
               </button>
             </article>
 
-            <article className="spotlight-card ip-drag-card rounded-xl p-gutter-lg border border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md reveal-item">
+            <article
+              className={`spotlight-card ip-drag-card ${
+                isMobile ? 'rounded-lg p-4 gap-2.5' : 'rounded-xl p-gutter-lg gap-gutter-md'
+              } border border-dark-outline-variant/40 flex flex-col justify-between reveal-item`}
+            >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="px-3 py-1 rounded-full bg-dark-surface-container-high font-mono text-mono-md text-dark-primary">
@@ -605,22 +714,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     auto_stories
                   </span>
                 </div>
-                <h3 className="font-title text-title-lg text-dark-on-surface mb-2">{t('home_ip2_title')}</h3>
-                <p className="font-body text-body-md text-dark-on-surface-variant">{t('home_ip2_desc')}</p>
+                <h3 className="font-title text-title-lg text-dark-on-surface mb-2">{dict.home_ip2_title}</h3>
+                <p className="font-body text-body-md text-dark-on-surface-variant">{dict.home_ip2_desc}</p>
               </div>
               <button
                 type="button"
-                onClick={() => onJumpIp('Studio Butter')}
+                onClick={() => onJumpToIp('Studio Butter')}
                 className="self-start inline-flex items-center gap-1.5 font-label text-label-lg text-dark-primary hover:underline cursor-pointer"
               >
-                <span>{t('home_ip_cta')}</span>
+                <span>{dict.home_ip_cta}</span>
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
                 </span>
               </button>
             </article>
 
-            <article className="spotlight-card ip-drag-card rounded-xl p-gutter-lg border border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md reveal-item">
+            <article
+              className={`spotlight-card ip-drag-card ${
+                isMobile ? 'rounded-lg p-4 gap-2.5' : 'rounded-xl p-gutter-lg gap-gutter-md'
+              } border border-dark-outline-variant/40 flex flex-col justify-between reveal-item`}
+            >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="px-3 py-1 rounded-full bg-dark-surface-container-high font-mono text-mono-md text-dark-secondary">
@@ -630,15 +743,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     local_mall
                   </span>
                 </div>
-                <h3 className="font-title text-title-lg text-dark-on-surface mb-2">{t('home_ip3_title')}</h3>
-                <p className="font-body text-body-md text-dark-on-surface-variant">{t('home_ip3_desc')}</p>
+                <h3 className="font-title text-title-lg text-dark-on-surface mb-2">{dict.home_ip3_title}</h3>
+                <p className="font-body text-body-md text-dark-on-surface-variant">{dict.home_ip3_desc}</p>
               </div>
               <button
                 type="button"
-                onClick={() => onJumpIp('LUMAA Studio')}
+                onClick={() => onJumpToIp('LUMAA Studio')}
                 className="self-start inline-flex items-center gap-1.5 font-label text-label-lg text-dark-secondary hover:underline cursor-pointer"
               >
-                <span>{t('home_ip_cta')}</span>
+                <span>{dict.home_ip_cta}</span>
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
                 </span>
@@ -648,51 +761,62 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* HOME SECTION 2: BEST SELLERS */}
-      <section id="home-bestsellers" className="ppt-slide py-16 lg:py-20 lumaa-merch-gradient border-b border-light-outline-variant/30">
-        <div className="max-w-[1200px] mx-auto px-gutter-lg">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10 reveal-item">
+      {/* SECTION 3: BEST SELLERS */}
+      <section
+        id="home-bestsellers"
+        className={`ppt-slide ${isMobile ? 'py-10' : 'py-16 lg:py-20'} lumaa-merch-gradient border-b border-light-outline-variant/30`}
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg">
+          <div className={`flex flex-col md:flex-row md:items-end justify-between gap-gutter-md ${isMobile ? 'mb-6' : 'mb-10'} reveal-item`}>
             <div>
-              <p className="font-label text-label-lg text-light-primary mb-1">{t('home_best_eyebrow')}</p>
+              <p className="font-label text-label-lg text-light-primary mb-1">{dict.home_best_eyebrow}</p>
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
-                {t('home_best_title')}
+                {dict.home_best_title}
               </h2>
             </div>
-            <p className="font-body text-body-md text-light-on-surface-variant max-w-md">{t('home_best_desc')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-md">{dict.home_best_desc}</p>
           </div>
 
-          <div id="bestseller-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <div
+            id="bestseller-grid"
+            className={
+              isMobile
+                ? 'grid grid-cols-2 gap-2.5 items-stretch'
+                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch'
+            }
+          >
             {bestsellers.map((p) => (
               <ProductCard
                 key={p.id}
                 product={p}
                 lang={lang}
-                isWished={wishlist.includes(p.id)}
+                wished={wishlist.includes(p.id)}
                 onOpenDetail={onOpenDetail}
-                onAddCart={onAddCart}
-                onToggleWish={onToggleWish}
+                onAddToCart={onAddToCart}
+                onToggleWishlist={onToggleWishlist}
+                compactMobile={isMobile}
               />
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-gutter-md reveal-item">
+          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-gutter-md reveal-item">
             <button
               type="button"
               onClick={() => onNavigate('merch')}
-              className="lumaa-hover-btn inline-flex items-center gap-2 px-7 py-3 rounded-full lumaa-ribbon-gradient text-light-on-primary font-label text-label-lg shadow-sm cursor-pointer"
+              className="lumaa-hover-btn inline-flex items-center justify-center gap-2 min-h-[46px] px-6 sm:px-7 py-3 rounded-full lumaa-ribbon-gradient text-light-on-primary font-label text-label-lg shadow-sm cursor-pointer text-center"
             >
-              <span>{t('home_best_cta')}</span>
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              <span>{dict.home_best_cta}</span>
+              <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
                 arrow_forward
               </span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('catalog')}
-              className="lumaa-hover-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg shadow-sm cursor-pointer"
+              className="lumaa-hover-btn inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg shadow-sm cursor-pointer text-center"
             >
-              <span>{t('ch3_catalog_cta')}</span>
-              <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
+              <span>{dict.ch3_catalog_cta}</span>
+              <span className="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">
                 tune
               </span>
             </button>
@@ -700,45 +824,45 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* HOME SECTION 3: CUSTOMER REVIEWS */}
-      <section id="home-reviews" className="ppt-slide py-16 lg:py-20 lumaa-social-gradient border-b border-light-outline-variant/30">
-        <div className="max-w-[1200px] mx-auto px-gutter-lg">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10 reveal-item">
+      {/* SECTION 4: CUSTOMER REVIEWS */}
+      <section id="home-reviews" className="ppt-slide py-10 sm:py-16 lg:py-20 lumaa-social-gradient border-b border-light-outline-variant/30">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-gutter-md mb-7 sm:mb-10 reveal-item">
             <div>
-              <p className="font-label text-label-lg text-light-primary mb-1">{t('home_rev_eyebrow')}</p>
+              <p className="font-label text-label-lg text-light-primary mb-1">{dict.home_rev_eyebrow}</p>
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
-                {t('home_rev_title')}
+                {dict.home_rev_title}
               </h2>
             </div>
-            <p className="font-body text-body-md text-light-on-surface-variant max-w-md">{t('home_rev_desc')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-md">{dict.home_rev_desc}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-gutter-lg mb-4">
             {[
-              { stars: 5, score: '5.0', quote: t('rev1_quote'), author: 'Jia Yi · Kuala Lumpur', item: t('rev1_item') },
-              { stars: 4, score: '4.0', quote: t('rev2_quote'), author: 'Priya · Subang Jaya', item: t('rev2_item') },
-              { stars: 3, score: '3.0', quote: t('rev3_quote'), author: 'Aiman · Shah Alam', item: t('rev3_item') },
-              { stars: 5, score: '5.0', quote: t('rev4_quote'), author: 'Rachel · Kuching', item: t('rev4_item') },
+              { stars: 5, rating: '5.0', quote: dict.rev1_quote, author: 'Jia Yi · Kuala Lumpur', item: dict.rev1_item },
+              { stars: 4, rating: '4.0', quote: dict.rev2_quote, author: 'Priya · Subang Jaya', item: dict.rev2_item },
+              { stars: 3, rating: '3.0', quote: dict.rev3_quote, author: 'Aiman · Shah Alam', item: dict.rev3_item },
+              { stars: 5, rating: '5.0', quote: dict.rev4_quote, author: 'Rachel · Kuching', item: dict.rev4_item },
             ].map((rev) => (
               <article
                 key={rev.author}
-                className="lumaa-hover-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md reveal-item"
+                className="lumaa-hover-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-4 sm:p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md reveal-item"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="inline-flex items-center gap-0.5 text-light-primary" aria-label={`${rev.stars} out of 5 stars`}>
-                      {[1, 2, 3, 4, 5].map((i) => (
+                      {[1, 2, 3, 4, 5].map((n) => (
                         <span
-                          key={i}
+                          key={n}
                           className={`material-symbols-outlined text-[18px] ${
-                            i <= rev.stars ? '' : 'text-light-outline-variant'
+                            n <= rev.stars ? '' : 'text-light-outline-variant'
                           }`}
-                          style={i <= rev.stars ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                          style={n <= rev.stars ? { fontVariationSettings: "'FILL' 1" } : undefined}
                         >
                           star
                         </span>
                       ))}
-                      <span className="ml-1.5 font-mono text-mono-md text-light-primary">{rev.score}</span>
+                      <span className="ml-1.5 font-mono text-mono-md text-light-primary">{rev.rating}</span>
                     </div>
                     <span className="px-2.5 py-0.5 rounded-full bg-brand-butter/70 font-mono text-mono-md text-light-on-tertiary-container">
                       Verified
@@ -746,7 +870,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   </div>
                   <p className="font-body text-body-md text-light-on-surface leading-relaxed">{rev.quote}</p>
                 </div>
-                <div className="pt-3 border-t border-light-outline-variant/30 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-light-outline-variant/30 flex flex-wrap items-center justify-between gap-2">
                   <span className="font-label text-label-lg text-light-on-surface">{rev.author}</span>
                   <span className="font-label text-label-sm text-light-secondary">{rev.item}</span>
                 </div>
@@ -756,32 +880,34 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* HOME SECTION 4: ABOUT US */}
-      <section id="home-about" className="ppt-slide py-14 lg:py-16 bg-light-surface border-b border-light-outline-variant/30">
-        <div className="max-w-[1200px] mx-auto px-gutter-lg">
-          <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-lg lg:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg reveal-item">
+      {/* SECTION 5: ABOUT US SUMMARY */}
+      <section id="home-about" className="ppt-slide py-10 sm:py-14 lg:py-16 bg-light-surface border-b border-light-outline-variant/30">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg">
+          <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-5 sm:p-gutter-lg lg:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-gutter-lg reveal-item">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="font-label text-label-sm text-light-primary tracking-wider">{t('home_about_eyebrow')}</span>
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                <span className="font-label text-label-sm text-light-primary tracking-wider">
+                  {dict.home_about_eyebrow}
+                </span>
                 <span className="font-mono text-mono-md text-light-secondary">LUMAA GROUP</span>
               </div>
               <h2 className="font-headline text-headline-md lg:text-headline-lg text-light-on-surface mb-3">
-                {t('about_title')}
+                {dict.about_title}
               </h2>
               <p className="font-body text-body-md lg:text-body-lg text-light-on-surface-variant leading-relaxed">
-                {t('home_about_desc')}
+                {dict.home_about_desc}
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0">
-              <span className="px-3 py-1 rounded-full bg-brand-cream border border-light-outline-variant/40 font-mono text-mono-md text-light-secondary">
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+              <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-brand-cream border border-light-outline-variant/40 font-mono text-mono-md text-light-secondary">
                 SSM REGISTERED · MY
               </span>
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
-                className="lumaa-hover-btn px-6 py-3 rounded-full lumaa-ribbon-gradient text-light-on-primary font-label text-label-lg inline-flex items-center gap-2 shadow-sm cursor-pointer"
+                className="lumaa-hover-btn min-h-[44px] px-6 py-3 rounded-full lumaa-ribbon-gradient text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <span>{t('home_about_cta')}</span>
+                <span>{dict.home_about_cta}</span>
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
                 </span>
@@ -791,22 +917,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* HOME SECTION 5: OFFICIAL SOCIALS */}
-      <section id="home-socials" className="ppt-slide py-14 lg:py-16 lumaa-merch-gradient border-b border-light-outline-variant/30">
-        <div className="max-w-[1200px] mx-auto px-gutter-lg">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8 reveal-item">
+      {/* SECTION 6: OFFICIAL SOCIALS */}
+      <section id="home-socials" className="ppt-slide py-10 sm:py-14 lg:py-16 lumaa-merch-gradient border-b border-light-outline-variant/30">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-gutter-md mb-6 sm:mb-8 reveal-item">
             <div>
-              <p className="font-label text-label-lg text-light-primary mb-1">{t('home_soc_eyebrow')}</p>
+              <p className="font-label text-label-lg text-light-primary mb-1">{dict.home_soc_eyebrow}</p>
               <h2 className="font-headline text-headline-md lg:text-headline-lg text-light-on-surface">
-                {t('home_soc_title')}
+                {dict.home_soc_title}
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('socials')}
-              className="self-start md:self-auto inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer"
+              className="self-start md:self-auto min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer"
             >
-              <span>{t('home_soc_cta')}</span>
+              <span>{dict.home_soc_cta}</span>
               <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
                 arrow_forward
               </span>
@@ -824,9 +950,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="lumaa-social-logo w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0"
                 style={{ background: 'linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%)' }}
               >
-                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
-                </svg>
+                <InstagramIcon className="w-5 h-5 text-white" />
               </span>
               <span className="font-label text-label-sm text-light-on-surface truncate">Instagram</span>
             </a>
@@ -841,9 +965,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="lumaa-social-logo w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0"
                 style={{ backgroundColor: '#1877F2' }}
               >
-                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M13.5 21v-7.6h2.55l.38-2.96H13.5V8.55c0-.86.24-1.44 1.47-1.44h1.57V4.46c-.27-.04-1.2-.12-2.29-.12-2.27 0-3.82 1.38-3.82 3.92v2.18H7.86v2.96h2.57V21h3.07Z" />
-                </svg>
+                <FacebookIcon className="w-5 h-5 text-white" />
               </span>
               <span className="font-label text-label-sm text-light-on-surface truncate">Facebook</span>
             </a>
@@ -858,21 +980,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="lumaa-social-logo w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0"
                 style={{ backgroundColor: '#FF2442' }}
               >
-                <svg className="w-6 h-6 text-white" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                  <text
-                    x="16"
-                    y="20"
-                    textAnchor="middle"
-                    fontSize="10.5"
-                    fontWeight="800"
-                    fontFamily="system-ui, sans-serif"
-                    letterSpacing="-0.4"
-                  >
-                    小红书
-                  </text>
-                </svg>
+                <XhsIcon className="w-6 h-6 text-white" />
               </span>
-              <span className="font-label text-label-sm text-light-on-surface truncate">{t('soc_xhs_title')}</span>
+              <span className="font-label text-label-sm text-light-on-surface truncate">{dict.soc_xhs_title}</span>
             </a>
 
             <a
@@ -885,9 +995,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="lumaa-social-logo w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0"
                 style={{ backgroundColor: '#111111' }}
               >
-                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
-                </svg>
+                <TikTokIcon className="w-5 h-5 text-white" />
               </span>
               <span className="font-label text-label-sm text-light-on-surface truncate">TikTok</span>
             </a>
@@ -902,9 +1010,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="lumaa-social-logo w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0"
                 style={{ backgroundColor: '#229ED9' }}
               >
-                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19.2 4.4 3.4 10.5c-1.08.43-1.07 1.04-.2 1.31l4.05 1.26 9.38-5.92c.44-.27.85-.12.52.17l-7.6 6.86-.28 4.18c.41 0 .59-.19.82-.41l1.97-1.91 4.1 3.03c.75.42 1.3.2 1.48-.7l2.69-12.67c.27-1.1-.42-1.6-1.13-1.2Z" />
-                </svg>
+                <TelegramIcon className="w-5 h-5 text-white" />
               </span>
               <span className="font-label text-label-sm text-light-on-surface truncate">Telegram</span>
             </a>
@@ -919,33 +1025,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="lumaa-social-logo w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0"
                 style={{ backgroundColor: '#25D366' }}
               >
-                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.8 14.12c-.24.69-1.41 1.31-1.95 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.16 1.42Z" />
-                </svg>
+                <WhatsAppIcon className="w-5 h-5 text-white" />
               </span>
               <span className="font-label text-label-sm text-light-on-surface truncate">WhatsApp</span>
             </a>
           </div>
 
-          {/* Entry Bar for Dedicated T&C & FAQ Pages */}
-          <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md reveal-item">
-            <p className="font-body text-body-md text-light-on-surface-variant">{t('entry_bar_desc')}</p>
-            <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant/50 p-4 sm:p-gutter-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-gutter-md reveal-item">
+            <p className="font-body text-body-md text-light-on-surface-variant">{dict.entry_bar_desc}</p>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-gutter-sm shrink-0">
               <button
                 type="button"
                 onClick={() => onNavigate('policies')}
-                className="px-5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer inline-flex items-center gap-1.5"
+                className="min-h-[44px] px-5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-[18px] text-light-primary">policy</span>
-                <span>{t('entry_tc_btn')}</span>
+                <span>{dict.entry_tc_btn}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('faq')}
-                className="px-5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer inline-flex items-center gap-1.5"
+                className="min-h-[44px] px-5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-[18px] text-light-primary">help</span>
-                <span>{t('entry_faq_btn')}</span>
+                <span>{dict.entry_faq_btn}</span>
               </button>
             </div>
           </div>

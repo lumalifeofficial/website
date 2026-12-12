@@ -1,4 +1,4 @@
-import { Language } from '../types/lumaa';
+import type { Lang } from '../types';
 
 export const I18N = {
   zh: {
@@ -22,10 +22,12 @@ export const I18N = {
     btn_wishlist: '心愿单',
     btn_cart: '预购清单',
     hero_badge: 'By LUMAA GROUP · 马来西亚原创 IP 联名',
-    hero_title:
-      '把可爱与灵感带进日常，<br class="hidden sm:inline" /><span class="text-light-primary">LUMAA LIFE</span> 限定文创预购',
-    hero_desc:
-      '携手多位独立 IP 设计师共同打造——亚克力钥匙扣、PP 夹子、帆布袋子、日历、文件夹、磁吸冰箱贴、可伸缩学生牌、便签纸、贴纸与笔记本簿子，全系列采用匠心 <strong>Pre-Order 预购制</strong>，Carry a Smile ♡',
+    hero_title_line1: '把可爱与灵感带进日常，',
+    hero_title_brand: 'LUMAA LIFE',
+    hero_title_line2: ' 限定文创预购',
+    hero_desc_prefix: '携手多位独立 IP 设计师共同打造——亚克力钥匙扣、PP 夹子、帆布袋子、日历、文件夹、磁吸冰箱贴、可伸缩学生牌、便签纸、贴纸与笔记本簿子，全系列采用匠心 ',
+    hero_desc_strong: 'Pre-Order 预购制',
+    hero_desc_suffix: '，Carry a Smile ♡',
     hero_cta_merch: '探索 Pre-Order 周边',
     hero_cta_track: '官方社媒与物流查询',
     promise_1_title: '10+ 品类',
@@ -51,21 +53,16 @@ export const I18N = {
     home_rev_eyebrow: 'CUSTOMER REVIEWS · 顾客真实反馈',
     home_rev_title: '来自马来西亚买家的开箱好评',
     home_rev_desc: '每一份包裹打包前均经过质检并全程录像，只为把安心与好心情准时送到你手中。',
-    rev1_quote:
-      '“亚克力钥匙扣拿到手超 cute！记得撕掉保护膜就会超清透，挂在书包每天看都很开心～客服打包还有发 QC video，order 到很放心 👍”',
+    rev1_quote: '“亚克力钥匙扣拿到手超 cute！记得撕掉保护膜就会超清透，挂在书包每天看都很开心～客服打包还有发 QC video，order 到很放心 👍”',
     rev1_item: 'Mochi Bear 钥匙扣',
-    rev2_quote:
-      '"Canvas tote quality is solid lah, very thick 12oz material. Can fit my 14-inch laptop & A4 file nicely. Only minus 1 star cuz pre-order waited around 12 days, but overall worth it!"',
+    rev2_quote: '"Canvas tote quality is solid lah, very thick 12oz material. Can fit my 14-inch laptop & A4 file nicely. Only minus 1 star cuz pre-order waited around 12 days, but overall worth it!"',
     rev2_item: 'Canvas Tote Bag',
-    rev3_quote:
-      '"Brg okay je, kalendar meja tebal & kemas. Cuma pos lambat sikit masa peak season hari tu, nasib baik CS reply laju kat WA. Next time blh repeat lagi kalau ready stock."',
+    rev3_quote: '"Brg okay je, kalendar meja tebal & kemas. Cuma pos lambat sikit masa peak season hari tu, nasib baik CS reply laju kat WA. Next time blh repeat lagi kalau ready stock."',
     rev3_item: 'Desk Calendar',
-    rev4_quote:
-      '“Studio Butter 的笔记本纸质真的 ngam，用钢笔写字完全不透墨！凑满 RM50 免运寄来东马包装也很稳，没有折角 🥰”',
+    rev4_quote: '“Studio Butter 的笔记本纸质真的 ngam，用钢笔写字完全不透墨！凑满 RM50 免运寄来东马包装也很稳，没有折角 🥰”',
     rev4_item: '180° 平摊笔记本',
     home_about_eyebrow: 'ABOUT LUMAA LIFE · 品牌简介',
-    home_about_desc:
-      'LUMAA LIFE 是 LUMAA GROUP ENTERPRISE 旗下的原创设计生活与文创品牌。我们把治愈小物件延伸到文具纸品、随身配件与居家好物，让好设计成为能真正被带出门的日常陪伴。',
+    home_about_desc: 'LUMAA LIFE 是 LUMAA GROUP ENTERPRISE 旗下的原创设计生活与文创品牌。我们把治愈小物件延伸到文具纸品、随身配件与居家好物，让好设计成为能真正被带出门的日常陪伴。',
     home_about_cta: '阅读完整品牌故事',
     home_soc_eyebrow: 'OFFICIAL SOCIALS · 官方账号',
     home_soc_title: '关注官方社媒与客服',
@@ -77,10 +74,8 @@ export const I18N = {
     about_tag_2: '文具纸品',
     about_tag_3: '随身配件',
     about_tag_4: '居家生活日用品',
-    about_p1:
-      '最初，我们因为喜欢可爱治愈的小物件而聚在一起；随着对生活细节的不断探索，我们将目光从单一的陪伴玩偶，延伸到了更贴近日常生活的文创周边与实用好物——涵盖原创角色周边、文具纸品、随身配件以及居家生活日用品。',
-    about_p2:
-      '我们始终相信，好设计不只是摆设，而是能真正被使用、被带出门的日常陪伴。无论是办公桌上的文件夹与台历，还是随身携带的钥匙扣、笔记本与帆布袋，我们致力于在兼顾质感与实用功能的同时，用恰到好处的趣味与温度点亮每一个平凡的日常瞬间。',
+    about_p1: '最初，我们因为喜欢可爱治愈的小物件而聚在一起；随着对生活细节的不断探索，我们将目光从单一的陪伴玩偶，延伸到了更贴近日常生活的文创周边与实用好物——涵盖原创角色周边、文具纸品、随身配件以及居家生活日用品。',
+    about_p2: '我们始终相信，好设计不只是摆设，而是能真正被使用、被带出门的日常陪伴。无论是办公桌上的文件夹与台历，还是随身携带的钥匙扣、笔记本与帆布袋，我们致力于在兼顾质感与实用功能的同时，用恰到好处的趣味与温度点亮每一个平凡的日常瞬间。',
     about_motto: '用恰到好处的趣味与温度点亮日常 · Carry a Smile ♡',
     ch2_title: '严选流程与 IP 合作标准',
     ch2_desc: '了解 LUMAA LIFE 如何与原创插画师及创作者共创，将创意设计转化为兼具质感与实用性的日常好物。',
@@ -116,8 +111,7 @@ export const I18N = {
     soc_wa: '019-868 8608 客服',
     track_eyebrow: '快递物流自助查询',
     track_title: '一键跳转快递官网追踪包裹',
-    track_desc:
-      '确认订单后 1–2 个工作日内打包寄出。西马通常 1–3 个工作日送达（RM7 / 单），东马通常 3–5 个工作日送达（RM10 / 单），单笔满 RM50 包邮。',
+    track_desc: '确认订单后 1–2 个工作日内打包寄出。西马通常 1–3 个工作日送达（RM7 / 单），东马通常 3–5 个工作日送达（RM10 / 单），单笔满 RM50 包邮。',
     track_placeholder: '输入快递单号（可选，例如 MY123456）',
     track_btn: '前往 Tracking.my',
     track_quick: '常用快递直达：',
@@ -143,8 +137,7 @@ export const I18N = {
     sort_asc: '价格由低到高',
     sort_desc: '价格由高到低',
     tc_title: '退货与换货政策',
-    tc_desc:
-      '为保障您的消费权益，请于签收包裹后 48 小时内检查商品。以下政策依据马来西亚《1999年消费者保护法》及《2024年消费者保护（电子贸易交易）条例》制定。',
+    tc_desc: '为保障您的消费权益，请于签收包裹后 48 小时内检查商品。以下政策依据马来西亚《1999年消费者保护法》及《2024年消费者保护（电子贸易交易）条例》制定。',
     faq_title: '常见问题（FAQ）',
     faq_desc: '关于 WhatsApp 下单流程、DuitNow QR 付款、运费、预售合并发货、退换货及企业定制的详细解答。',
     footer_sub: 'LUMAA GROUP 旗下子品牌 · 马来西亚 SSM 注册企业',
@@ -158,8 +151,7 @@ export const I18N = {
     wish_title: '心愿单 Wishlist',
     wish_sub: '收藏喜欢的 IP 文创周边',
     terms_title: '使用须知与退换货政策协议',
-    terms_body:
-      '我们有权根据实际需要，不时修订或更新本退货与换货政策，修订内容自公布于本网站之日起生效（另有注明生效日期者从其规定）。您继续使用本网站，即表示您已阅读、理解并同意接受本政策及其任何修订后的全部内容。',
+    terms_body: '我们有权根据实际需要，不时修订或更新本退货与换货政策，修订内容自公布于本网站之日起生效（另有注明生效日期者从其规定）。您继续使用本网站，即表示您已阅读、理解并同意接受本政策及其任何修订后的全部内容。',
     terms_view: '查看完整条款',
     terms_accept: '我已阅读并同意',
     loader_text: '正在切换页面…',
@@ -197,60 +189,96 @@ export const I18N = {
     detail_related_title: '同系列与更多 IP 推荐',
     detail_colors_badge: (n: number) => `${n} 色可选`,
     cart_submitted: '已提交',
-    tc_1_title: '1. 质量问题与错发漏发',
-    tc_1_body:
-      '若您收到的商品存在明显质量缺陷（如结构破损、严重印刷/缝制瑕疵）或与 WhatsApp 订单确认内容不符，请于签收后 <strong>48小时内</strong> 联系客服（WhatsApp 或邮箱：lumaalife@gmail.com），并提供从外包装未拆封开始的完整开箱视频及相关照片凭证。经我们核实确认属于商品本身质量问题或错发漏发后，我们将为您安排补发、换货或退款，相关退换运费由我们承担。以下情况不属于商品质量问题：因人为拆封损坏、使用或保管不当、正常使用磨损、毛绒制品手工缝制产生的微小自然公差，以及亚克力制品表面保护膜未撕除造成的视觉划痕。',
-    tc_2_title: '2. 非质量问题（不接受改变主意退换）',
-    tc_2_body:
-      '基于原创文创周边及生活用品的商品特性，我们目前不接受因个人喜好、改变主意（Change of Mind）、误购或主观尺寸感官差异提出的退换货申请。商品展示图可能因拍摄光线或不同电子屏幕显色参数存在轻微色差，属正常现象，不作为质量问题退换依据。',
-    tc_3_title: '3. 快递运输导致的损坏',
-    tc_3_body:
-      '如因第三方物流运输造成包裹破损或商品受损，请务必保留完整外包装、快递面单及所有填充物，并于签收后 <strong>48小时内</strong> 联系客服提交照片或视频凭证。我们将协助您向物流承运商提交索赔，并根据核实结果为您安排妥善处理。',
-    tc_4_title: '4. 定制商品与特殊类目限制',
-    tc_4_body:
-      '凡涉及个性化定制、印制或企业批量定制的商品，除存在明显生产质量问题或法律另有规定外，恕不接受退换货。贴身接触类或一次性拆封即影响卫生的日用品（如木浆海绵等），一经拆封使用即不支持无理由退换。',
-    tc_5_title: '5. 退换货申请与寄回规范',
-    tc_5_body:
-      '所有退换货申请须先通过 WhatsApp 或邮件（lumaalife@gmail.com）联系客服审核并获得确认；未经客服同意擅自寄回的包裹，我们有权拒收。获准退换的商品须保持全新未使用状态，无污渍、无异味，并连同原包装、吊牌、赠品及所有配件一并妥善包装寄回。',
-    tc_6_title: '6. 出货质检与法律依据',
-    tc_6_body:
-      '所有订单在寄出前均经过人工核对与打包录像。本政策依据马来西亚《1999年消费者保护法》（Consumer Protection Act 1999）及《2024年消费者保护（电子贸易交易）条例》（CPETTR 2024）制定，不会减损消费者依法享有的任何法定权益。在法律允许范围内，LUMAA LIFE（LUMAA GROUP）保留对本政策的最终解释权。',
-    tc_7_title: '7. 条款修订与生效',
-    tc_7_body:
-      '我们有权根据业务发展与法规更新不时修订本政策，修订内容自公布于官方网站 lumaalife.com.my 之日起生效。您继续使用本网站或通过官方渠道下单购买商品，即表示您已阅读、理解并同意遵守本政策的全部条款。',
-    faq_1_q: '1. 如何下单？',
-    faq_1_a:
-      '<p>我们的官方网站 lumaalife.com.my 主要用于商品展示，目前暂不支持网页直接在线结账。如需购买 LUMAA LIFE by LUMAA GROUP 的原创设计周边及生活文创商品，请按以下步骤下单：</p><p>• <strong>步骤一（浏览选品）</strong>：在官方网站 lumaalife.com.my 或我们的官方社交媒体（Instagram / Facebook / 小红书）浏览并记录您心仪的商品款式与数量。</p><p>• <strong>步骤二（WhatsApp 下单）</strong>：点击网站上的 WhatsApp 按钮或直接私信我们的官方 WhatsApp 客服，发送商品名称、款式、数量及您的收货信息（姓名、电话、完整地址）。</p><p>• <strong>步骤三（扫码或转账付款）</strong>：客服为您核对库存并计算总金额（含运费）后，您可通过 DuitNow QR 扫码或银行转账（Bank Transfer）完成付款，并将付款凭证（Receipt）发送给客服以确认订单。</p><p>所有订单核实收款后，我们会在 1–2 个工作日内安排打包寄出（预售商品除外，具体以商品页面标注为准）。</p>',
-    faq_2_q: '2. 下单后可以取消订单吗？',
-    faq_2_a:
-      '<p>• <strong>发货前</strong>：如果您改变主意，可在订单尚未打包交付快递前联系 WhatsApp 客服申请取消，我们将为您安排全额退款（定制类商品一旦进入生产排期则无法取消）。</p><p>• <strong>发货后</strong>：一旦包裹已交由快递公司寄出，订单将无法取消。您可在签收包裹后参考《退货与换货政策》处理。</p><p>根据马来西亚《2024年消费者保护（电子贸易交易）条例》，我们会在收到您的付款凭证后及时确认订单；若您需要取消，请尽早通知客服。</p>',
-    faq_3_q: '3. 你们的退货/退款政策是什么？',
-    faq_3_a:
-      '<p>我们依据马来西亚《1999年消费者保护法》及《2024年消费者保护（电子贸易交易）条例》（CPETTR 2024）制定以下售后标准：</p><p><strong>可申请退货/退款的情况（质量问题 / 错发漏发）：</strong>商品存在明显生产瑕疵（如毛绒制品严重脱线开裂、亚克力挂件断裂、纸品严重折损、印刷严重错位等），或收到的商品款式、规格与订单确认内容明显不符/漏发。请在签收后 48 小时内通过 WhatsApp 或邮件（lumaalife@gmail.com）联系客服，并提供完整开箱视频及清晰问题照片。经核实后，我们将安排补发、换货或全额退款，并承担重新配送运费。</p><p><strong>不可退货/退款的情况：</strong>个人喜好、轻微正常色差、亚克力制品表面保护膜未撕除导致的“看似有划痕”（撕除即可恢复透亮）、贴身或一次性卫生类日用品（如木浆海绵等）一经拆封使用，以及因买家自身原因（拍错款式、错误收货地址、改变主意 Change of Mind）提出的退换。</p>',
-    faq_4_q: '4. 收到商品后发现有瑕疵怎么办？',
-    faq_4_a:
-      '我们在每一笔订单打包出货前均会进行人工质检并全程录像，确保商品完好无损。若您收到的商品确实存在质量问题，请依照第 3 条指引，在签收后 48 小时内携带完整开箱视频与照片联系我们的客服团队，我们将第一时间为您跟进处理。',
-    faq_5_q: '5. 快递运输过程中包裹损坏了怎么办？',
-    faq_5_a:
-      '如果包裹在运输途中因物流原因受损，请您完整保留原包装（快递袋/纸箱、快递面单及内部缓冲填充物），拍摄包裹外包装受损状态及内部商品损坏的清晰照片或开箱视频，并在签收后 48 小时内立即通过 WhatsApp 联系我们的客服。我们将协助您向快递公司提交理赔申请，并在核实确认后为您安排合理的换货或退款方案。',
-    faq_6_q: '6. 预售商品与现货商品一起下单怎么发货？',
-    faq_6_a:
-      '若您的单笔订单中同时包含“现货商品”与“预售/新品开发商品”，系统默认将在所有商品齐备后统一合并寄出。如果您希望现货部分优先发出，请在 WhatsApp 下单时告知客服分开配送，并补缴单独寄出的运费。',
-    faq_7_q: '7. 多久可以收到货？',
-    faq_7_a:
-      '确认付款后，现货商品通常在 1–2 个工作日内打包出货。西马地区寄出后预计 1–3 个工作日送达，东马地区寄出后预计 3–5 个工作日送达（以上为快递公司常规预估时效，实际派送时间可能受公共假期、天气或物流高峰等因素影响）。',
-    faq_8_q: '8. 运费怎么算？',
-    faq_8_a:
-      '西马地区：RM 7 / 单；东马地区：RM 10 / 单；满额包邮：单笔订单消费满 RM 50 即享免运费优惠（西马与东马皆适用，不可合并多笔订单计算）。',
-    faq_9_q: '9. 支持企业/活动批量定制或联名合作吗？',
-    faq_9_a:
-      '支持。除常规零售周边外，我们也承接企业礼赠、活动周边定制（如亚克力钥匙扣、冰箱贴、帆布袋、笔记本、毛绒周边等）及品牌联名合作。如有定制或商务合作需求，欢迎发送邮件至 lumaalife@gmail.com 或通过 WhatsApp 联系客服洽谈。定制类订单一经确认打样及排产，非质量问题不接受退换。',
-    faq_10_q: '10. 你们是正规注册的商业实体吗？',
-    faq_10_a:
-      '是的。LUMAA LIFE 隶属于在马来西亚公司委员会（SSM）正式注册的商业实体 LUMAA GROUP（SSM 注册号更新中）。我们严格遵守马来西亚《1999年消费者保护法》、《2024年消费者保护（电子贸易交易）条例》及《2010年个人数据保护法》（PDPA），承诺提供真实准确的商品信息、保障您的个人隐私安全并公平处理每一笔交易。',
+    cart_wa_ready: '已生成 WhatsApp 订单清单，可点击下方链接发送',
+    cart_wa_open: '打开 WhatsApp 发送',
+    tc_items: [
+      {
+        title: '1. 质量问题与错发漏发',
+        body: '若您收到的商品存在明显质量缺陷（如结构破损、严重印刷/缝制瑕疵）或与 WhatsApp 订单确认内容不符，请于签收后 48小时内 联系客服（WhatsApp 或邮箱：lumaalife@gmail.com），并提供从外包装未拆封开始的完整开箱视频及相关照片凭证。经我们核实确认属于商品本身质量问题或错发漏发后，我们将为您安排补发、换货或退款，相关退换运费由我们承担。以下情况不属于商品质量问题：因人为拆封损坏、使用或保管不当、正常使用磨损、毛绒制品手工缝制产生的微小自然公差，以及亚克力制品表面保护膜未撕除造成的视觉划痕。',
+      },
+      {
+        title: '2. 非质量问题（不接受改变主意退换）',
+        body: '基于原创文创周边及生活用品的商品特性，我们目前不接受因个人喜好、改变主意（Change of Mind）、误购或主观尺寸感官差异提出的退换货申请。商品展示图可能因拍摄光线或不同电子屏幕显色参数存在轻微色差，属正常现象，不作为质量问题退换依据。',
+      },
+      {
+        title: '3. 快递运输导致的损坏',
+        body: '如因第三方物流运输造成包裹破损或商品受损，请务必保留完整外包装、快递面单及所有填充物，并于签收后 48小时内 联系客服提交照片或视频凭证。我们将协助您向物流承运商提交索赔，并根据核实结果为您安排妥善处理。',
+      },
+      {
+        title: '4. 定制商品与特殊类目限制',
+        body: '凡涉及个性化定制、印制或企业批量定制的商品，除存在明显生产质量问题或法律另有规定外，恕不接受退换货。贴身接触类或一次性拆封即影响卫生的日用品（如木浆海绵等），一经拆封使用即不支持无理由退换。',
+      },
+      {
+        title: '5. 退换货申请与寄回规范',
+        body: '所有退换货申请须先通过 WhatsApp 或邮件（lumaalife@gmail.com）联系客服审核并获得确认；未经客服同意擅自寄回的包裹，我们有权拒收。获准退换的商品须保持全新未使用状态，无污渍、无异味，并连同原包装、吊牌、赠品及所有配件一并妥善包装寄回。',
+      },
+      {
+        title: '6. 出货质检与法律依据',
+        body: '所有订单在寄出前均经过人工核对与打包录像。本政策依据马来西亚《1999年消费者保护法》（Consumer Protection Act 1999）及《2024年消费者保护（电子贸易交易）条例》（CPETTR 2024）制定，不会减损消费者依法享有的任何法定权益。在法律允许范围内，LUMAA LIFE（LUMAA GROUP）保留对本政策的最终解释权。',
+      },
+      {
+        title: '7. 条款修订与生效',
+        body: '我们有权根据业务发展与法规更新不时修订本政策，修订内容自公布于官方网站 lumaalife.com.my 之日起生效。您继续使用本网站或通过官方渠道下单购买商品，即表示您已阅读、理解并同意遵守本政策的全部条款。',
+      },
+    ],
+    faq_items: [
+      {
+        q: '1. 如何下单？',
+        a: [
+          '我们的官方网站 lumaalife.com.my 主要用于商品展示，目前暂不支持网页直接在线结账。如需购买 LUMAA LIFE by LUMAA GROUP 的原创设计周边及生活文创商品，请按以下步骤下单：',
+          '• 步骤一（浏览选品）：在官方网站 lumaalife.com.my 或我们的官方社交媒体（Instagram / Facebook / 小红书）浏览并记录您心仪的商品款式与数量。',
+          '• 步骤二（WhatsApp 下单）：点击网站上的 WhatsApp 按钮或直接私信我们的官方 WhatsApp 客服，发送商品名称、款式、数量及您的收货信息（姓名、电话、完整地址）。',
+          '• 步骤三（扫码或转账付款）：客服为您核对库存并计算总金额（含运费）后，您可通过 DuitNow QR 扫码或银行转账（Bank Transfer）完成付款，并将付款凭证（Receipt）发送给客服以确认订单。',
+          '所有订单核实收款后，我们会在 1–2 个工作日内安排打包寄出（预售商品除外，具体以商品页面标注为准）。',
+        ],
+      },
+      {
+        q: '2. 下单后可以取消订单吗？',
+        a: [
+          '• 发货前：如果您改变主意，可在订单尚未打包交付快递前联系 WhatsApp 客服申请取消，我们将为您安排全额退款（定制类商品一旦进入生产排期则无法取消）。',
+          '• 发货后：一旦包裹已交由快递公司寄出，订单将无法取消。您可在签收包裹后参考《退货与换货政策》处理。',
+          '根据马来西亚《2024年消费者保护（电子贸易交易）条例》，我们会在收到您的付款凭证后及时确认订单；若您需要取消，请尽早通知客服。',
+        ],
+      },
+      {
+        q: '3. 你们的退货/退款政策是什么？',
+        a: [
+          '我们依据马来西亚《1999年消费者保护法》及《2024年消费者保护（电子贸易交易）条例》（CPETTR 2024）制定以下售后标准：',
+          '可申请退货/退款的情况（质量问题 / 错发漏发）：商品存在明显生产瑕疵（如毛绒制品严重脱线开裂、亚克力挂件断裂、纸品严重折损、印刷严重错位等），或收到的商品款式、规格与订单确认内容明显不符/漏发。请在签收后 48 小时内通过 WhatsApp 或邮件（lumaalife@gmail.com）联系客服，并提供完整开箱视频及清晰问题照片。经核实后，我们将安排补发、换货或全额退款，并承担重新配送运费。',
+          '不可退货/退款的情况：个人喜好、轻微正常色差、亚克力制品表面保护膜未撕除导致的“看似有划痕”（撕除即可恢复透亮）、贴身或一次性卫生类日用品（如木浆海绵等）一经拆封使用，以及因买家自身原因（拍错款式、错误收货地址、改变主意 Change of Mind）提出的退换。',
+        ],
+      },
+      {
+        q: '4. 收到商品后发现有瑕疵怎么办？',
+        a: ['我们在每一笔订单打包出货前均会进行人工质检并全程录像，确保商品完好无损。若您收到的商品确实存在质量问题，请依照第 3 条指引，在签收后 48 小时内携带完整开箱视频与照片联系我们的客服团队，我们将第一时间为您跟进处理。'],
+      },
+      {
+        q: '5. 快递运输过程中包裹损坏了怎么办？',
+        a: ['如果包裹在运输途中因物流原因受损，请您完整保留原包装（快递袋/纸箱、快递面单及内部缓冲填充物），拍摄包裹外包装受损状态及内部商品损坏的清晰照片或开箱视频，并在签收后 48 小时内立即通过 WhatsApp 联系我们的客服。我们将协助您向快递公司提交理赔申请，并在核实确认后为您安排合理的换货或退款方案。'],
+      },
+      {
+        q: '6. 预售商品与现货商品一起下单怎么发货？',
+        a: ['若您的单笔订单中同时包含“现货商品”与“预售/新品开发商品”，系统默认将在所有商品齐备后统一合并寄出。如果您希望现货部分优先发出，请在 WhatsApp 下单时告知客服分开配送，并补缴单独寄出的运费。'],
+      },
+      {
+        q: '7. 多久可以收到货？',
+        a: ['确认付款后，现货商品通常在 1–2 个工作日内打包出货。西马地区寄出后预计 1–3 个工作日送达，东马地区寄出后预计 3–5 个工作日送达（以上为快递公司常规预估时效，实际派送时间可能受公共假期、天气或物流高峰等因素影响）。'],
+      },
+      {
+        q: '8. 运费怎么算？',
+        a: ['西马地区：RM 7 / 单；东马地区：RM 10 / 单；满额包邮：单笔订单消费满 RM 50 即享免运费优惠（西马与东马皆适用，不可合并多笔订单计算）。'],
+      },
+      {
+        q: '9. 支持企业/活动批量定制或联名合作吗？',
+        a: ['支持。除常规零售周边外，我们也承接企业礼赠、活动周边定制（如亚克力钥匙扣、冰箱贴、帆布袋、笔记本、毛绒周边等）及品牌联名合作。如有定制或商务合作需求，欢迎发送邮件至 lumaalife@gmail.com 或通过 WhatsApp 联系客服洽谈。定制类订单一经确认打样及排产，非质量问题不接受退换。'],
+      },
+      {
+        q: '10. 你们是正规注册的商业实体吗？',
+        a: ['是的。LUMAA LIFE 隶属于在马来西亚公司委员会（SSM）正式注册的商业实体 LUMAA GROUP（SSM 注册号更新中）。我们严格遵守马来西亚《1999年消费者保护法》、《2024年消费者保护（电子贸易交易）条例》及《2010年个人数据保护法》（PDPA），承诺提供真实准确的商品信息、保障您的个人隐私安全并公平处理每一笔交易。'],
+      },
+    ],
     faq_legal_title: '补充说明：法律依据',
-    faq_legal_body:
-      '以上政策基于马来西亚《1999年消费者保护法》（Consumer Protection Act 1999）与《2024年消费者保护（电子贸易交易）条例》（CPETTR 2024）制定。如有任何争议，LUMAA LIFE（LUMAA GROUP）保留最终解释权。',
+    faq_legal_body: '以上政策基于马来西亚《1999年消费者保护法》（Consumer Protection Act 1999）与《2024年消费者保护（电子贸易交易）条例》（CPETTR 2024）制定。如有任何争议，LUMAA LIFE（LUMAA GROUP）保留最终解释权。',
   },
   en: {
     page_title: 'LUMAA LIFE — Original IP Merch & Stationery | LUMAA GROUP',
@@ -273,10 +301,12 @@ export const I18N = {
     btn_wishlist: 'Wishlist',
     btn_cart: 'Order List',
     hero_badge: 'By LUMAA GROUP · Original IP Collaborations',
-    hero_title:
-      'Bring Warmth &amp; Joy to Everyday Life,<br class="hidden sm:inline" /><span class="text-light-primary">LUMAA LIFE</span> Pre-Order Drop',
-    hero_desc:
-      'Co-created with independent IP illustrators — acrylic keychains, PP clips, canvas totes, desk calendars, folders, fridge magnets, retractable ID holders, sticky notes, stickers &amp; lay-flat notebooks. Crafted on <strong>Pre-Order</strong>, Carry a Smile ♡',
+    hero_title_line1: 'Bring Warmth & Joy to Everyday Life,',
+    hero_title_brand: 'LUMAA LIFE',
+    hero_title_line2: ' Pre-Order Drop',
+    hero_desc_prefix: 'Co-created with independent IP illustrators — acrylic keychains, PP clips, canvas totes, desk calendars, folders, fridge magnets, retractable ID holders, sticky notes, stickers & lay-flat notebooks. Crafted on ',
+    hero_desc_strong: 'Pre-Order',
+    hero_desc_suffix: ', Carry a Smile ♡',
     hero_cta_merch: 'Explore Pre-Order',
     hero_cta_track: 'Track Parcel',
     promise_1_title: '10+ Items',
@@ -287,42 +317,31 @@ export const I18N = {
     promise_3_desc: 'Video-Recorded QC',
     home_ip_eyebrow: 'SIGNATURE COLLECTIONS · FEATURED IPs',
     home_ip_title: 'Popular IP Collections',
-    home_ip_desc:
-      'Three original IP lines spanning everyday accessories, desk stationery, and carry bags—tap any card to browse its collection.',
+    home_ip_desc: 'Three original IP lines spanning everyday accessories, desk stationery, and carry bags—tap any card to browse its collection.',
     home_ip1_title: 'Mochi Bear · Cozy Character Series',
-    home_ip1_desc:
-      'Featuring acrylic keychains, PP clips, fridge magnets, and retractable ID holders with warm, comforting illustrations for daily commutes.',
+    home_ip1_desc: 'Featuring acrylic keychains, PP clips, fridge magnets, and retractable ID holders with warm, comforting illustrations for daily commutes.',
     home_ip2_title: 'Studio Butter · Stationery Series',
-    home_ip2_desc:
-      'Desk calendars, A4 folders, 180° lay-flat notebooks, and sticky notes crafted with 100g eye-friendly paper for a calming desk ritual.',
+    home_ip2_desc: 'Desk calendars, A4 folders, 180° lay-flat notebooks, and sticky notes crafted with 100g eye-friendly paper for a calming desk ritual.',
     home_ip3_title: 'LUMAA Studio · Lifestyle Series',
-    home_ip3_desc:
-      'Heavyweight 12oz embroidered canvas totes and waterproof die-cut sticker packs blending everyday utility with playful style.',
+    home_ip3_desc: 'Heavyweight 12oz embroidered canvas totes and waterproof die-cut sticker packs blending everyday utility with playful style.',
     home_ip_cta: 'Explore Collection',
     home_best_eyebrow: 'BEST SELLERS · TOP PICKS',
     home_best_title: 'This Month’s Best Sellers',
-    home_best_desc:
-      'Hover to illuminate each card, then save to your Wishlist or add to your Order List for WhatsApp pre-order.',
+    home_best_desc: 'Hover to illuminate each card, then save to your Wishlist or add to your Order List for WhatsApp pre-order.',
     home_best_cta: 'Enter IP Merch Shop (View All Pre-Order Items)',
     home_rev_eyebrow: 'CUSTOMER REVIEWS · VERIFIED BUYERS',
     home_rev_title: 'Unboxing Reviews from Malaysia',
-    home_rev_desc:
-      'Every parcel is manually inspected and video-recorded before dispatch so your order arrives safe and sound.',
-    rev1_quote:
-      '"The acrylic keychain is super cute! Peel off the protective film and it’s crystal clear. Love the QC packing video from CS—super reassuring to order 👍"',
+    home_rev_desc: 'Every parcel is manually inspected and video-recorded before dispatch so your order arrives safe and sound.',
+    rev1_quote: '"The acrylic keychain is super cute! Peel off the protective film and it’s crystal clear. Love the QC packing video from CS—super reassuring to order 👍"',
     rev1_item: 'Mochi Bear Keychain',
-    rev2_quote:
-      '"Canvas tote quality is solid lah, very thick 12oz material. Can fit my 14-inch laptop & A4 file nicely. Only minus 1 star cuz pre-order waited around 12 days, but overall worth it!"',
+    rev2_quote: '"Canvas tote quality is solid lah, very thick 12oz material. Can fit my 14-inch laptop & A4 file nicely. Only minus 1 star cuz pre-order waited around 12 days, but overall worth it!"',
     rev2_item: 'Canvas Tote Bag',
-    rev3_quote:
-      '"Brg okay je, kalendar meja tebal & kemas. Cuma pos lambat sikit masa peak season hari tu, nasib baik CS reply laju kat WA. Next time blh repeat lagi kalau ready stock."',
+    rev3_quote: '"Brg okay je, kalendar meja tebal & kemas. Cuma pos lambat sikit masa peak season hari tu, nasib baik CS reply laju kat WA. Next time blh repeat lagi kalau ready stock."',
     rev3_item: 'Desk Calendar',
-    rev4_quote:
-      '"Studio Butter notebook paper is really smooth—zero bleed with my fountain pen! Hit RM50 for free East Malaysia shipping and it arrived with zero bent corners 🥰"',
+    rev4_quote: '"Studio Butter notebook paper is really smooth—zero bleed with my fountain pen! Hit RM50 for free East Malaysia shipping and it arrived with zero bent corners 🥰"',
     rev4_item: '180° Lay-Flat Notebook',
     home_about_eyebrow: 'ABOUT LUMAA LIFE · BRAND STORY',
-    home_about_desc:
-      'LUMAA LIFE is an original lifestyle and creative stationery brand under LUMAA GROUP ENTERPRISE. We bring comforting design into stationery, carry accessories, and everyday essentials made to go wherever you do.',
+    home_about_desc: 'LUMAA LIFE is an original lifestyle and creative stationery brand under LUMAA GROUP ENTERPRISE. We bring comforting design into stationery, carry accessories, and everyday essentials made to go wherever you do.',
     home_about_cta: 'Read Full Brand Story',
     home_soc_eyebrow: 'OFFICIAL SOCIALS · CONNECT WITH US',
     home_soc_title: 'Official Social Media & Support',
@@ -334,37 +353,28 @@ export const I18N = {
     about_tag_2: 'Stationery & Paper',
     about_tag_3: 'Carry Accessories',
     about_tag_4: 'Home Essentials',
-    about_p1:
-      'It all began with our shared love for cute, comforting little objects. As we explored the details of everyday life, we expanded our focus from standalone companion plushies to practical creative goods and daily essentials—spanning original character merch, stationery & paper goods, everyday accessories, and home lifestyle items.',
-    about_p2:
-      'We believe good design is never meant to just sit on a shelf—it should be used, carried out, and enjoyed every day. From desk folders and calendars to keychains, notebooks, and canvas totes, we pair tactile quality and functionality with just the right touch of joy and warmth to brighten ordinary moments.',
+    about_p1: 'It all began with our shared love for cute, comforting little objects. As we explored the details of everyday life, we expanded our focus from standalone companion plushies to practical creative goods and daily essentials—spanning original character merch, stationery & paper goods, everyday accessories, and home lifestyle items.',
+    about_p2: 'We believe good design is never meant to just sit on a shelf—it should be used, carried out, and enjoyed every day. From desk folders and calendars to keychains, notebooks, and canvas totes, we pair tactile quality and functionality with just the right touch of joy and warmth to brighten ordinary moments.',
     about_motto: 'Brightening ordinary moments with warmth & delight · Carry a Smile ♡',
     ch2_title: 'Curation Process & IP Standards',
-    ch2_desc:
-      'Discover how LUMAA LIFE collaborates with original illustrators and creators to turn creative ideas into practical, everyday lifestyle goods.',
+    ch2_desc: 'Discover how LUMAA LIFE collaborates with original illustrators and creators to turn creative ideas into practical, everyday lifestyle goods.',
     ip1_title: 'Original IP Collab · Zero Upfront Cost',
-    ip1_desc:
-      'Open to independent illustrators and character creators—co-develop lifestyle and stationery merchandise with zero sampling or inventory risk.',
+    ip1_desc: 'Open to independent illustrators and character creators—co-develop lifestyle and stationery merchandise with zero sampling or inventory risk.',
     ip2_title: 'End-to-End Sampling · Full Merch Range',
-    ip2_desc:
-      "Covering double-layer acrylic keychains, plushies, stationery, and daily essentials—managed end-to-end by LUMAA's supply chain and QC team.",
+    ip2_desc: "Covering double-layer acrylic keychains, plushies, stationery, and daily essentials—managed end-to-end by LUMAA's supply chain and QC team.",
     ip3_title: 'Recorded Packing · Registered Business',
-    ip3_desc:
-      'Every order undergoes manual quality inspection and full video recording before dispatch, backed by 48-hour after-sales support.',
+    ip3_desc: 'Every order undergoes manual quality inspection and full video recording before dispatch, backed by 48-hour after-sales support.',
     step1_eyebrow: 'STEP 01 · Browse Products',
     step1_title: 'Pick Your Favorite Merch',
     step1_desc: 'Browse designs on our website or official social media and add them to your Order List or Wishlist.',
     step2_eyebrow: 'STEP 02 · WhatsApp Order',
     step2_title: 'One-Click Order List',
-    step2_desc:
-      'Send your selected list and delivery details to our official WhatsApp for stock and shipping confirmation.',
+    step2_desc: 'Send your selected list and delivery details to our official WhatsApp for stock and shipping confirmation.',
     step3_eyebrow: 'STEP 03 · Payment & Dispatch',
     step3_title: 'DuitNow QR / Bank Transfer',
-    step3_desc:
-      'Packed with video recording and shipped within 1–2 working days upon payment verification (excluding pre-orders).',
+    step3_desc: 'Packed with video recording and shipped within 1–2 working days upon payment verification (excluding pre-orders).',
     ch3_title: 'IP Pre-Order Collection',
-    ch3_desc:
-      'Progressive blur-up loading · Auto-prefetches as you scroll. Dispatched within 1–2 working days after confirmation.',
+    ch3_desc: 'Progressive blur-up loading · Auto-prefetches as you scroll. Dispatched within 1–2 working days after confirmation.',
     filter_all: 'All Merch (10)',
     filter_acc: 'Accessories',
     filter_bag: 'Bags & Storage',
@@ -380,8 +390,7 @@ export const I18N = {
     soc_wa: '019-868 8608 Support',
     track_eyebrow: 'PARCEL TRACKING',
     track_title: 'Track Your Parcel in One Click',
-    track_desc:
-      'Packed & shipped within 1–2 working days. West Malaysia: 1–3 working days (RM7), East Malaysia: 3–5 working days (RM10). Free shipping on orders RM50+.',
+    track_desc: 'Packed & shipped within 1–2 working days. West Malaysia: 1–3 working days (RM7), East Malaysia: 3–5 working days (RM10). Free shipping on orders RM50+.',
     track_placeholder: 'Enter tracking number (optional, e.g. MY123456)',
     track_btn: 'Go to Tracking.my',
     track_quick: 'Quick Links:',
@@ -407,14 +416,11 @@ export const I18N = {
     sort_asc: 'Price: Low to High',
     sort_desc: 'Price: High to Low',
     tc_title: 'Return & Exchange Policy',
-    tc_desc:
-      'Please inspect your parcel within 48 hours of delivery. Formulated under Malaysia Consumer Protection Act 1999 & CPETTR 2024.',
+    tc_desc: 'Please inspect your parcel within 48 hours of delivery. Formulated under Malaysia Consumer Protection Act 1999 & CPETTR 2024.',
     faq_title: 'Frequently Asked Questions',
-    faq_desc:
-      'Answers on WhatsApp ordering, DuitNow QR payment, shipping rates, pre-order bundling, returns, and corporate orders.',
+    faq_desc: 'Answers on WhatsApp ordering, DuitNow QR payment, shipping rates, pre-order bundling, returns, and corporate orders.',
     footer_sub: 'A sub-brand of LUMAA GROUP · SSM Registered in Malaysia',
-    footer_desc:
-      'Co-creating heartwarming IP merchandise and daily stationery so every Pre-Order gift carries a smile.',
+    footer_desc: 'Co-creating heartwarming IP merchandise and daily stationery so every Pre-Order gift carries a smile.',
     footer_social: 'Follow Us · Social Media',
     footer_contact: 'Customer Support',
     cart_title: 'Pre-Order Cart',
@@ -424,8 +430,7 @@ export const I18N = {
     wish_title: 'Wishlist',
     wish_sub: 'Save your favorite IP merch',
     terms_title: 'Notice & Return Policy Agreement',
-    terms_body:
-      'We reserve the right to amend or update this Return & Exchange Policy from time to time. Any revisions take effect upon publication on this website (unless otherwise stated). By continuing to use this website, you acknowledge and agree to the policy and its updates.',
+    terms_body: 'We reserve the right to amend or update this Return & Exchange Policy from time to time. Any revisions take effect upon publication on this website (unless otherwise stated). By continuing to use this website, you acknowledge and agree to the policy and its updates.',
     terms_view: 'View Full Policy',
     terms_accept: 'I Agree & Continue',
     loader_text: 'Switching view…',
@@ -463,71 +468,112 @@ export const I18N = {
     detail_related_title: 'More from This IP & Collection',
     detail_colors_badge: (n: number) => `${n} colors`,
     cart_submitted: 'Submitted',
-    tc_1_title: '1. Quality Defects & Wrong / Missing Items',
-    tc_1_body:
-      'If your item arrives with a clear manufacturing defect (such as structural damage or major print/stitching flaws) or differs from your confirmed WhatsApp order, please contact Customer Support within <strong>48 hours</strong> of delivery (via WhatsApp or email: lumaalife@gmail.com) with an unedited unboxing video starting from the sealed outer parcel and clear photos. Once verified as a product defect or fulfillment error, we will arrange a replacement, exchange, or refund at our shipping cost. Normal wear and tear, improper handling, minor natural tolerances in handmade plushies, and protective film on acrylic surfaces (not yet peeled off) do not qualify as quality defects.',
-    tc_2_title: '2. Non-Quality Issues (No Change of Mind)',
-    tc_2_body:
-      'Due to the nature of original creative merchandise and lifestyle goods, we do not accept returns or exchanges for personal preference, Change of Mind, accidental orders, or subjective size expectations. Slight color variations caused by studio lighting or screen calibration are normal and do not qualify as defects.',
-    tc_3_title: '3. Courier Transit Damage',
-    tc_3_body:
-      'If your parcel or item is damaged during third-party courier transit, please keep the original outer packaging, airway bill, and all cushioning materials, and contact Customer Support within <strong>48 hours</strong> of delivery with photos or unboxing video. We will assist in filing a courier claim and arrange a fair resolution upon verification.',
-    tc_4_title: '4. Customized & Hygiene-Sensitive Items',
-    tc_4_body:
-      'Personalized, custom-printed, or corporate bulk orders are non-returnable and non-exchangeable unless a clear manufacturing defect exists or as required by law. Hygiene-sensitive or single-seal daily essentials (such as wood-pulp sponges) cannot be returned once opened or used.',
-    tc_5_title: '5. Return Approval & Return Packaging',
-    tc_5_body:
-      'All return or exchange requests must be reviewed and approved by Customer Support via WhatsApp or email (lumaalife@gmail.com) beforehand; unauthorized return parcels may be declined. Approved return items must remain unused, clean, odor-free, and securely packed with original packaging, tags, freebies, and accessories.',
-    tc_6_title: '6. QC Inspection & Legal Basis',
-    tc_6_body:
-      'Every order undergoes manual inspection and full video recording prior to dispatch. This policy is formulated in accordance with Malaysia’s Consumer Protection Act 1999 and Consumer Protection (Electronic Trade Transactions) Regulations 2024 (CPETTR 2024), without limiting your statutory rights. To the extent permitted by law, LUMAA LIFE (LUMAA GROUP) reserves the right of final interpretation.',
-    tc_7_title: '7. Policy Amendments & Effective Date',
-    tc_7_body:
-      'We reserve the right to update this policy from time to time as our business or regulations evolve. Updates take effect upon publication on lumaalife.com.my. By continuing to use this website or placing an order through official channels, you agree to all terms of this policy.',
-    faq_1_q: '1. How do I place an order?',
-    faq_1_a:
-      '<p>Our official website lumaalife.com.my serves as our product showcase and does not process direct online card checkouts. To order original merch from LUMAA LIFE by LUMAA GROUP:</p><p>• <strong>Step 1 (Browse)</strong>: Browse items on lumaalife.com.my or our official socials (Instagram / Facebook / Xiaohongshu) and add your preferred styles &amp; quantities to your Order List.</p><p>• <strong>Step 2 (WhatsApp Order)</strong>: Tap the WhatsApp checkout button or message our official WhatsApp CS with your item list and delivery details (name, phone, full address).</p><p>• <strong>Step 3 (Pay via DuitNow QR / Bank Transfer)</strong>: Once CS confirms stock and total (including shipping), complete payment via DuitNow QR or Bank Transfer and send the receipt to confirm.</p><p>Confirmed orders are packed and shipped within 1–2 working days (excluding pre-order items, which follow the lead time shown on the product page).</p>',
-    faq_2_q: '2. Can I cancel my order after placing it?',
-    faq_2_a:
-      '<p>• <strong>Before Dispatch</strong>: If you change your mind before your parcel is packed and handed to the courier, contact WhatsApp CS to cancel for a full refund (custom-made orders already in production cannot be cancelled).</p><p>• <strong>After Dispatch</strong>: Once handed over to the courier, orders cannot be cancelled. Please refer to our Return &amp; Exchange Policy after delivery.</p><p>Under Malaysia’s CPETTR 2024, orders are confirmed promptly upon receipt verification; please notify CS as early as possible if you need to cancel.</p>',
-    faq_3_q: '3. What is your return & refund policy?',
-    faq_3_a:
-      '<p>Our after-sales policy follows Malaysia’s Consumer Protection Act 1999 &amp; CPETTR 2024:</p><p><strong>Eligible for Return / Refund (Defects or Wrong/Missing Items):</strong> Items with clear production defects (e.g. severe plush seam splitting, broken acrylic, severely bent paper goods, major misprints) or items that differ from your confirmed order. Contact CS within 48 hours of delivery via WhatsApp or email (lumaalife@gmail.com) with an unedited unboxing video and clear photos. Once verified, we will arrange a replacement, exchange, or full refund and cover reshipment fees.</p><p><strong>Not Eligible:</strong> Personal preference, minor normal color variance, unpeeled protective film on acrylic items (peeling reveals a clear surface), opened hygiene-sensitive items, or buyer-caused errors (wrong style, wrong address, Change of Mind).</p>',
-    faq_4_q: '4. What if my item arrives with a defect?',
-    faq_4_a:
-      'Every order is manually inspected and video-recorded during packing. If your item still arrives with a defect, please follow Step 3 above and contact our CS team within 48 hours of delivery with your unboxing video and clear photos so we can resolve it promptly.',
-    faq_5_q: '5. What if the parcel is damaged during courier shipping?',
-    faq_5_a:
-      'If your parcel is damaged in transit, please keep all original packaging (outer bag/box, airway bill, and cushioning), take clear photos or an unboxing video showing both outer damage and item damage, and message WhatsApp CS within 48 hours of delivery. We will help file a courier claim and arrange a fair exchange or refund upon verification.',
-    faq_6_q: '6. How are mixed ready-stock and pre-order items shipped?',
-    faq_6_a:
-      'If a single order contains both ready-stock and pre-order items, the entire order will be shipped together once all items are ready. If you prefer ready-stock items to ship first, please inform WhatsApp CS when ordering and top up the separate shipping fee.',
-    faq_7_q: '7. How long does delivery take?',
-    faq_7_a:
-      'After payment verification, ready-stock orders are typically packed and dispatched within 1–2 working days. Estimated courier transit is 1–3 working days for West Malaysia and 3–5 working days for East Malaysia (subject to public holidays, weather, or courier peak seasons).',
-    faq_8_q: '8. How much is shipping?',
-    faq_8_a:
-      'West Malaysia: RM 7 per order; East Malaysia: RM 10 per order; Free Shipping: Orders of RM 50 or more in a single order enjoy free shipping across both West and East Malaysia (cannot be combined across separate orders).',
-    faq_9_q: '9. Do you support corporate bulk orders or IP collaborations?',
-    faq_9_a:
-      'Yes! Beyond retail merch, we accept corporate gifting, event merchandise customization (acrylic keychains, fridge magnets, canvas totes, notebooks, plushies, etc.), and brand/IP collaborations. Reach out via email at lumaalife@gmail.com or WhatsApp CS to discuss. Custom orders are non-returnable for non-quality reasons once sampling and production are confirmed.',
-    faq_10_q: '10. Are you a registered business in Malaysia?',
-    faq_10_a:
-      'Yes. LUMAA LIFE operates under LUMAA GROUP, a business entity registered with the Companies Commission of Malaysia (SSM, registration number updating). We comply with Malaysia’s Consumer Protection Act 1999, CPETTR 2024, and Personal Data Protection Act 2010 (PDPA) to ensure transparent product details, privacy protection, and fair transactions.',
+    cart_wa_ready: 'WhatsApp pre-order message ready — tap below to send',
+    cart_wa_open: 'Open WhatsApp',
+    tc_items: [
+      {
+        title: '1. Quality Defects & Wrong / Missing Items',
+        body: 'If your item arrives with a clear manufacturing defect (such as structural damage or major print/stitching flaws) or differs from your confirmed WhatsApp order, please contact Customer Support within 48 hours of delivery (via WhatsApp or email: lumaalife@gmail.com) with an unedited unboxing video starting from the sealed outer parcel and clear photos. Once verified as a product defect or fulfillment error, we will arrange a replacement, exchange, or refund at our shipping cost. Normal wear and tear, improper handling, minor natural tolerances in handmade plushies, and protective film on acrylic surfaces (not yet peeled off) do not qualify as quality defects.',
+      },
+      {
+        title: '2. Non-Quality Issues (No Change of Mind)',
+        body: 'Due to the nature of original creative merchandise and lifestyle goods, we do not accept returns or exchanges for personal preference, Change of Mind, accidental orders, or subjective size expectations. Slight color variations caused by studio lighting or screen calibration are normal and do not qualify as defects.',
+      },
+      {
+        title: '3. Courier Transit Damage',
+        body: 'If your parcel or item is damaged during third-party courier transit, please keep the original outer packaging, airway bill, and all cushioning materials, and contact Customer Support within 48 hours of delivery with photos or unboxing video. We will assist in filing a courier claim and arrange a fair resolution upon verification.',
+      },
+      {
+        title: '4. Customized & Hygiene-Sensitive Items',
+        body: 'Personalized, custom-printed, or corporate bulk orders are non-returnable and non-exchangeable unless a clear manufacturing defect exists or as required by law. Hygiene-sensitive or single-seal daily essentials (such as wood-pulp sponges) cannot be returned once opened or used.',
+      },
+      {
+        title: '5. Return Approval & Return Packaging',
+        body: 'All return or exchange requests must be reviewed and approved by Customer Support via WhatsApp or email (lumaalife@gmail.com) beforehand; unauthorized return parcels may be declined. Approved return items must remain unused, clean, odor-free, and securely packed with original packaging, tags, freebies, and accessories.',
+      },
+      {
+        title: '6. QC Inspection & Legal Basis',
+        body: 'Every order undergoes manual inspection and full video recording prior to dispatch. This policy is formulated in accordance with Malaysia’s Consumer Protection Act 1999 and Consumer Protection (Electronic Trade Transactions) Regulations 2024 (CPETTR 2024), without limiting your statutory rights. To the extent permitted by law, LUMAA LIFE (LUMAA GROUP) reserves the right of final interpretation.',
+      },
+      {
+        title: '7. Policy Amendments & Effective Date',
+        body: 'We reserve the right to update this policy from time to time as our business or regulations evolve. Updates take effect upon publication on lumaalife.com.my. By continuing to use this website or placing an order through official channels, you agree to all terms of this policy.',
+      },
+    ],
+    faq_items: [
+      {
+        q: '1. How do I place an order?',
+        a: [
+          'Our official website lumaalife.com.my serves as our product showcase and does not process direct online card checkouts. To order original merch from LUMAA LIFE by LUMAA GROUP:',
+          '• Step 1 (Browse): Browse items on lumaalife.com.my or our official socials (Instagram / Facebook / Xiaohongshu) and add your preferred styles & quantities to your Order List.',
+          '• Step 2 (WhatsApp Order): Tap the WhatsApp checkout button or message our official WhatsApp CS with your item list and delivery details (name, phone, full address).',
+          '• Step 3 (Pay via DuitNow QR / Bank Transfer): Once CS confirms stock and total (including shipping), complete payment via DuitNow QR or Bank Transfer and send the receipt to confirm.',
+          'Confirmed orders are packed and shipped within 1–2 working days (excluding pre-order items, which follow the lead time shown on the product page).',
+        ],
+      },
+      {
+        q: '2. Can I cancel my order after placing it?',
+        a: [
+          '• Before Dispatch: If you change your mind before your parcel is packed and handed to the courier, contact WhatsApp CS to cancel for a full refund (custom-made orders already in production cannot be cancelled).',
+          '• After Dispatch: Once handed over to the courier, orders cannot be cancelled. Please refer to our Return & Exchange Policy after delivery.',
+          'Under Malaysia’s CPETTR 2024, orders are confirmed promptly upon receipt verification; please notify CS as early as possible if you need to cancel.',
+        ],
+      },
+      {
+        q: '3. What is your return & refund policy?',
+        a: [
+          'Our after-sales policy follows Malaysia’s Consumer Protection Act 1999 & CPETTR 2024:',
+          'Eligible for Return / Refund (Defects or Wrong/Missing Items): Items with clear production defects (e.g. severe plush seam splitting, broken acrylic, severely bent paper goods, major misprints) or items that differ from your confirmed order. Contact CS within 48 hours of delivery via WhatsApp or email (lumaalife@gmail.com) with an unedited unboxing video and clear photos. Once verified, we will arrange a replacement, exchange, or full refund and cover reshipment fees.',
+          'Not Eligible: Personal preference, minor normal color variance, unpeeled protective film on acrylic items (peeling reveals a clear surface), opened hygiene-sensitive items, or buyer-caused errors (wrong style, wrong address, Change of Mind).',
+        ],
+      },
+      {
+        q: '4. What if my item arrives with a defect?',
+        a: ['Every order is manually inspected and video-recorded during packing. If your item still arrives with a defect, please follow Step 3 above and contact our CS team within 48 hours of delivery with your unboxing video and clear photos so we can resolve it promptly.'],
+      },
+      {
+        q: '5. What if the parcel is damaged during courier shipping?',
+        a: ['If your parcel is damaged in transit, please keep all original packaging (outer bag/box, airway bill, and cushioning), take clear photos or an unboxing video showing both outer damage and item damage, and message WhatsApp CS within 48 hours of delivery. We will help file a courier claim and arrange a fair exchange or refund upon verification.'],
+      },
+      {
+        q: '6. How are mixed ready-stock and pre-order items shipped?',
+        a: ['If a single order contains both ready-stock and pre-order items, the entire order will be shipped together once all items are ready. If you prefer ready-stock items to ship first, please inform WhatsApp CS when ordering and top up the separate shipping fee.'],
+      },
+      {
+        q: '7. How long does delivery take?',
+        a: ['After payment verification, ready-stock orders are typically packed and dispatched within 1–2 working days. Estimated courier transit is 1–3 working days for West Malaysia and 3–5 working days for East Malaysia (subject to public holidays, weather, or peak-season delays).'],
+      },
+      {
+        q: '8. How much is shipping?',
+        a: ['West Malaysia: RM 7 per order; East Malaysia: RM 10 per order; Free Shipping: Orders of RM 50 or more in a single order enjoy free shipping across both West and East Malaysia (cannot be combined across separate orders).'],
+      },
+      {
+        q: '9. Do you support corporate bulk orders or IP collaborations?',
+        a: ['Yes! Beyond retail merch, we accept corporate gifting, event merchandise customization (acrylic keychains, fridge magnets, canvas totes, notebooks, plushies, etc.), and brand/IP collaborations. Reach out via email at lumaalife@gmail.com or WhatsApp CS to discuss. Custom orders are non-returnable for non-quality reasons once sampling and production are confirmed.'],
+      },
+      {
+        q: '10. Are you a registered business in Malaysia?',
+        a: ['Yes. LUMAA LIFE operates under LUMAA GROUP, a business entity registered with the Companies Commission of Malaysia (SSM, registration number updating). We comply with Malaysia’s Consumer Protection Act 1999, CPETTR 2024, and Personal Data Protection Act 2010 (PDPA) to ensure transparent product details, privacy protection, and fair transactions.'],
+      },
+    ],
     faq_legal_title: 'Legal Basis Notice',
-    faq_legal_body:
-      'This policy is formulated under Malaysia’s Consumer Protection Act 1999 and Consumer Protection (Electronic Trade Transactions) Regulations 2024 (CPETTR 2024). In case of dispute, LUMAA LIFE (LUMAA GROUP) reserves the right of final interpretation.',
+    faq_legal_body: 'This policy is formulated under Malaysia’s Consumer Protection Act 1999 and Consumer Protection (Electronic Trade Transactions) Regulations 2024 (CPETTR 2024). In case of dispute, LUMAA LIFE (LUMAA GROUP) reserves the right of final interpretation.',
   },
 } as const;
 
-export type I18nDict = typeof I18N.zh;
-export type I18nKey = keyof I18nDict;
+export type I18nDict = (typeof I18N)[Lang];
 
-export function getText(lang: Language, key: I18nKey, arg?: unknown): string {
-  const dict = I18N[lang] || I18N.zh;
-  const val = (dict as Record<string, unknown>)[key] ?? (I18N.zh as Record<string, unknown>)[key] ?? '';
-  if (typeof val === 'function') {
-    return (val as (a: unknown) => string)(arg);
+export function detectDefaultLang(): Lang {
+  try {
+    const saved = localStorage.getItem('lumaa_lang');
+    if (saved === 'zh' || saved === 'en') return saved;
+  } catch {
+    // ignore
   }
-  return String(val);
+  const langs =
+    typeof navigator !== 'undefined' && navigator.languages?.length
+      ? navigator.languages
+      : [typeof navigator !== 'undefined' ? navigator.language || 'zh' : 'zh'];
+  const primary = String(langs[0] || '').toLowerCase();
+  return primary.startsWith('zh') ? 'zh' : 'en';
 }
