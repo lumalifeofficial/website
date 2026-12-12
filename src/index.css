@@ -673,3 +673,71 @@ body {
   .mobile-product-search { padding-left: 12px; padding-right: 10px; }
   .mobile-product-search button { padding-left: 12px; padding-right: 12px; }
 }
+
+
+/* LUMAA mobile-first safeguards: keep the storefront compact on real phones,
+   including devices whose browser requests a desktop-width viewport. */
+@media (max-width: 767px) {
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #site-header .max-w-\[1200px\] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .mobile-brand-search {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .mobile-brand-artwork {
+    max-height: 112px;
+    object-fit: contain;
+  }
+
+  .mobile-product-search {
+    min-height: 44px;
+  }
+
+  .lumaa-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .lumaa-catalog-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tilt-card {
+    transform: none !important;
+    min-width: 0;
+  }
+
+  .tilt-card:hover {
+    transform: none !important;
+  }
+
+  .site-navbar {
+    height: 54px;
+  }
+}
+
+@media (max-width: 390px) {
+  .mobile-brand-search {
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  .mobile-brand-artwork {
+    max-height: 92px;
+  }
+
+  .lumaa-catalog-grid {
+    gap: 8px !important;
+  }
+}

@@ -20,15 +20,12 @@ import { smoothScrollToY, triggerJellyPop } from './utils/animations';
 import { useIsMobile } from './utils/device';
 
 const TERMS_KEY = 'lumaa_terms_accepted';
-const CART_KEY = 'lumaa_cart_v1';
-const WISH_KEY = 'lumaa_wishlist_v1';
+const CART_KEY = 'lumaa_cart_v2';
+const WISH_KEY = 'lumaa_wishlist_v2';
 
-const DEFAULT_CART: CartItem[] = [
-  { key: 'ak-01::strawberry', id: 'ak-01', variantId: 'strawberry', qty: 1 },
-  { key: 'tb-03::natural', id: 'tb-03', variantId: 'natural', qty: 1 },
-];
+const DEFAULT_CART: CartItem[] = [];
 
-const DEFAULT_WISHLIST: string[] = ['ak-01', 'nb-10'];
+const DEFAULT_WISHLIST: string[] = [];
 
 function readAcceptedTerms(): boolean {
   try {

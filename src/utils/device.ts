@@ -5,17 +5,22 @@ const MOBILE_UA_REGEX =
 
 export function detectIsMobileDevice(): boolean {
   if (typeof window === 'undefined') return false;
-  const width = window.innerWidth;
-  const isNarrowViewport = width < 768;
+
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
   const isMobileUA = MOBILE_UA_REGEX.test(ua);
+  const screenWidth = typeof window.screen?.width === 'number' ? window.screen.width : window.innerWidth;
+  const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
+  const hasTouch = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
   const isCoarsePointer =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-  // Serve mobile UI on phone-sized viewports (<768px), or mobile/touch devices under desktop width (<1024px)
-  if (isNarrowViewport) return true;
-  if ((isMobileUA || isCoarsePointer) && width < 1024) return true;
+  // Prefer a genuine mobile layout on phones, including browsers using
+  // "Request Desktop Site", where the CSS viewport can be wider than the phone.
+  if (isMobileUA) return true;
+  if (viewportWidth < 768 || screenWidth < 768) return true;
+  if ((hasTouch || isCoarsePointer) && Math.min(screenWidth, viewportWidth) < 1180) return true;
+
   return false;
 }
 
