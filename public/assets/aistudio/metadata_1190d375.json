@@ -1,0 +1,6 @@
+{
+  "name": "LUMAA LIFE",
+  "description": "LUMAA LIFE — IP 文创周边预购官网 | LUMAA GROUP",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
