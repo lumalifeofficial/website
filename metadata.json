@@ -1,0 +1,6 @@
+{
+  "name": "LUMAA LIFE",
+  "description": "LUMAA LIFE — Original IP Merch & Stationery Pre-Order Storefront by LUMAA GROUP",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
