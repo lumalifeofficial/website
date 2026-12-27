@@ -1,6 +1,0 @@
-{
-  "name": "LUMAA LIFE — IP Merch Pre-Order Store",
-  "description": "Original IP creative merchandise and stationery pre-order storefront by LUMAA GROUP Malaysia. Bilingual ZH/EN catalog, interactive wishlist & order list, WhatsApp pre-order checkout, parcel tracking, T&C, and FAQ.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
