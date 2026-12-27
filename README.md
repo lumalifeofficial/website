@@ -1,20 +1,17 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# LUMAA LIFE V2.6
 
-# Run and deploy your AI Studio app
+## Run locally
+- Node.js 22.x
+- `npm install`
+- `npm run build`
+- `npm run preview`
 
-This contains everything you need to run your app locally.
+## Vercel settings
+- Framework Preset: Vite
+- Root Directory: `./`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Install Command: `npm install`
+- Preview deployments should track the `V2` branch. Keep `main` unchanged until V2 has passed preview testing.
 
-View your app in AI Studio: https://ai.studio/apps/91cc2f0d-9439-4b15-9834-939928369392
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The official LUMAA LIFE logo is stored locally at `public/lumaa-life-logo.webp`.

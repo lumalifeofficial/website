@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
               src={BRAND_LOGO_URL}
               alt="LUMAA LIFE"
               referrerPolicy="no-referrer"
-              className="w-12 h-12 rounded-xl object-cover"
+              className="w-12 h-12 rounded-xl object-contain"
             />
             <div>
               <p className="font-headline text-title-lg">LUMAA LIFE</p>

@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
                 src={BRAND_LOGO_URL}
                 alt="LUMAA LIFE"
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-cover border border-light-outline-variant/40 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 shrink-0"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-contain border border-light-outline-variant/40 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 shrink-0"
               />
               <div className="flex flex-col min-w-0">
                 <span className="font-headline text-title-md text-light-on-surface tracking-tight whitespace-nowrap leading-tight">

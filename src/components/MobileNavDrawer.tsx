@@ -64,7 +64,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                 src={BRAND_LOGO_URL}
                 alt="LUMAA LIFE"
                 referrerPolicy="no-referrer"
-                className="w-9 h-9 rounded-xl object-cover border border-light-outline-variant/40"
+                className="w-9 h-9 rounded-xl object-contain border border-light-outline-variant/40"
               />
               <div>
                 <p className="font-headline text-title-md text-light-on-surface leading-tight">

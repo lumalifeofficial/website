@@ -19,15 +19,9 @@ import { getCartKey, getProductVariant, PRODUCTS } from './data/products';
 import { CartItem, CategoryFilter, Lang, PageView } from './types';
 
 const LANG_KEY = 'lumaa_lang';
-const CART_KEY = 'lumaa_cart_v1';
-const WISH_KEY = 'lumaa_wishlist_v1';
+const CART_KEY = 'lumaa_cart_v2';
+const WISH_KEY = 'lumaa_wishlist_v2';
 
-const DEFAULT_CART: CartItem[] = [
-  { key: getCartKey('ak-01', 'strawberry'), id: 'ak-01', variantId: 'strawberry', qty: 1 },
-  { key: getCartKey('tb-03', 'natural'), id: 'tb-03', variantId: 'natural', qty: 1 },
-];
-
-const DEFAULT_WISHLIST = ['ak-01', 'nb-10'];
 
 function loadLang(): Lang {
   try {
@@ -53,7 +47,7 @@ function loadCart(): CartItem[] {
   } catch {
     // ignore storage errors
   }
-  return DEFAULT_CART;
+  return [];
 }
 
 function loadWishlist(): string[] {
@@ -66,7 +60,7 @@ function loadWishlist(): string[] {
   } catch {
     // ignore storage errors
   }
-  return DEFAULT_WISHLIST;
+  return [];
 }
 
 function flyToTarget(sourceEl: HTMLElement | null | undefined, targetEl: HTMLElement | null, imgUrl: string) {

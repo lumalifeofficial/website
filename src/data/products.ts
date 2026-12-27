@@ -1,7 +1,6 @@
 import { Product } from '../types';
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAf7k4cfq0Qg_FjFAlOXoq8kRrdphfVZc7g7sezViDLG7GkRjKC9DMnISWo_UgVux1feO75Kho7Hrf438jaS1VFxO60usdLzphbMuvhrvE5zKx1V60I0BEC3oofyiJFrIcgGE4F780pDfLoIMDA5LKiIFhEKxiRjoClmgjNfrV6RVlrQyqr7dPu93HW0_rTBpodJMqolGaZgJTS6IdwrIx8ZqnooJ9oum0gpzChWwo_bbO_f8FTFGCO6KY';
+export const BRAND_LOGO_URL = '/lumaa-life-logo.webp';
 
 export const WHATSAPP_NUMBER = '60198688608';
 export const SUPPORT_EMAIL = 'lumaalife@gmail.com';

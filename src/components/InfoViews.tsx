@@ -99,7 +99,7 @@ export const AboutView: React.FC<SimpleBackProps> = ({ lang, onBack }) => {
                       src={BRAND_LOGO_URL}
                       alt="LUMAA LIFE"
                       referrerPolicy="no-referrer"
-                      className="w-9 h-9 rounded-xl object-cover border border-light-outline-variant/40"
+                      className="w-9 h-9 rounded-xl object-contain border border-light-outline-variant/40"
                     />
                     <span className="font-mono text-mono-md text-light-secondary tracking-wide">
                       LUMAA GROUP ENTERPRISE
