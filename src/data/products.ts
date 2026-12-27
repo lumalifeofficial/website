@@ -1,7 +1,13 @@
-import { Product, ProductVariant } from '../types/lumaa';
+import { Product } from '../types';
 
-export const LUMAA_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDFyGcu5Xp5PbgxYgNJj037ECDXep85-lBQn2L5RZcA0wyOG6JEN-gVA5JaTNJTcELqBSb0XwXccPHKBR1jqYsjsqZ2LMlrI8mQ05gL79fRKvJHcsBKLen_Ir41_WNSvevcsuNvVXokJ0pHVi24oTsdJxjtM1CfM8gfYrNzhoatV7ecbGwnw9l7svo3mR3F_b2THwFMZarRO1Idy2wveg_LcapzfruIC1LOmvBTUUx1Lwp-IRJE_rY42-0';
+export const BRAND_LOGO_URL =
+  'https://lh3.googleusercontent.com/aida/ALJJyrAf7k4cfq0Qg_FjFAlOXoq8kRrdphfVZc7g7sezViDLG7GkRjKC9DMnISWo_UgVux1feO75Kho7Hrf438jaS1VFxO60usdLzphbMuvhrvE5zKx1V60I0BEC3oofyiJFrIcgGE4F780pDfLoIMDA5LKiIFhEKxiRjoClmgjNfrV6RVlrQyqr7dPu93HW0_rTBpodJMqolGaZgJTS6IdwrIx8ZqnooJ9oum0gpzChWwo_bbO_f8FTFGCO6KY';
+
+export const WHATSAPP_NUMBER = '60198688608';
+export const SUPPORT_EMAIL = 'lumaalife@gmail.com';
+export const FREE_SHIPPING_THRESHOLD = 50;
+
+export const BESTSELLER_IDS = ['ak-01', 'tb-03', 'cl-04'];
 
 export const PRODUCTS: Product[] = [
   {
@@ -13,7 +19,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Accessories',
     designer: 'Mochi Bear IP',
     price: 18,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA58M9UpacKJicTdtFuTrm12MkafOZs7Llm6pdYigwtzbchDoFrOp5MHSDi0jGWEbaoatyUmeu47HbmFbBRDhCU18oj9LbuUgwZdjfn0EVpqHHqi6RltInlHCz5Bns1BI5IRLq8deosb-F7V1erArlfGg4vGoz8XWnfaGIb8l0rgiIBvyokr3DzTr3LEf5Abxiu-4AZjXFEUcc66Qx_Mlv7krBjPnf1GKTXEXCT-C30yBP4qz0aLjZ_yVtTChfAW_c',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA7rpWlDyBp4d97aDFlQQiahQHA0CROC-XnwQvu8MqDdcYN9QpBfhfMZNn-6RmLJjXeab3jYLstI025xXEnjFg8gk_x2BMkGpQVh5pXIrF7E_aK9ZK_F5MsSvM-o_pYj6Nd50-BOXoV62-vMp4Z1E1ajrajX93-wuY7ZmeoVqM4q3YiHfLKdFGfZ7OcUpvB_IKyGP6W36kHahZhEg3eGyog3WFYBK4gyO52sHMoCcN3OnvWzxN8iFMkhb5jZKQKtfg',
     desc: '双面夹层高清印刷，配星星金属扣，Pre-Order 约 10–14 天出货。',
     descEn: 'Double-sided clear acrylic print with star clasp. Pre-Order ships in ~10–14 days.',
     whatIsIt:
@@ -41,7 +47,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Bags & Storage',
     designer: 'Mochi Bear IP',
     price: 12,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6Hd1scNpNQI-I95iIYQ96Xnwc1wHNwVVYKuxyMZUesIL3YhQ1q_M7coxNsbbh0gzpQGa8SvA5MQI9xbB7Gvj4TEinfBu1iADAy-aQwhRqeRCYMSLVBDy67dg5zUPkHXQF4jFLyNsHsaJvg9C50SwPmStmof485jFznX5EjU3FDZC3Cq2hhnP5Wbxv68NGleDqWaaE4LaIEfu1GJ3tokIop1qVRmxC_636E3Z-ByghuWypv0_z7PaFQfA',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrASD8Z2jKIT1bUM5FCKMWH5GUgxpU6ur1d-DMiIJciprkciKR12eRgzKC00e64DFvttpfHLz5rg8aJImkncCSsGSdxuIL3gWh9uVc-u98qu-IY3JNzfuVcKeeCCpLasAeFuH2VQanrHpZrRAdhPWc-Dyi6Y2I1Ai7QKklMzNOtEsU4oLLFzv2TttAAQLOT3rtaB6N8AP0MO2ojSeKUQefEEQOq-0ObH0lQX3LIejEuNVORFWNxtYKl7pGU',
     desc: '强力不伤纸张防滑 PP 夹，适合手账、票据与文件夹固定。',
     descEn: 'Non-slip paper-safe PP clips, ideal for journals, receipts, and folders.',
     whatIsIt:
@@ -68,7 +74,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Bags & Storage',
     designer: 'LUMAA Studio',
     price: 39,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDDloKgwrq1nXZO2DbtJUdRe-nZRq81ynwd0SOYLYy54BnYBAuwLFdRy0CoOzo7AZmjSP6xssCbSpOlWtKhjmaPF0m2Bxwde0ONDY6tZqkf1FepPsk4ZH3ssH_KqOUqGFU1dazicEKa-4gL1FLwaa8MxjqDFSLAxy8d8UrxeBh7qqKTJhTeUXMCSvG8hMCnkcXvN-erL0JzSsA_Us3baVVn9iUpJJ7LQ5CyGX2YPBgVFo_lh0cqmQJ7W1JS',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrAnQgwr2uKoXX_Ec5BKWs6IdXKDBwTTSsFrr23mcyM77bOjHWmvP-eQvEmgY_UgKUhnr5zFhUXlJHAWOcIbnCKo_yLPQUcRxQZTHI3xvuaEOicR-5ahxftc3vxKp9t6xWAbWCbP19mX0jtxMBZpPyBZO-wM04QKVQyleLNpTGlx083eXIEpspwG2d5vG50ouc0QGef4j6YeWA-6MJviW45pEwoazZjBXluz44D-vgNu6R9A3PD2kzdwH-R7',
     desc: '12 安厚实纯棉帆布，内附暗袋与小熊红丝带刺绣徽章。',
     descEn: 'Heavyweight 12oz cotton canvas with inner pocket and embroidered bear badge.',
     whatIsIt:
@@ -96,7 +102,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'Studio Butter',
     price: 28,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ-hVi5P87vd6QMXPbAO_YFYsnpJ19bQRZgyHI59tOBXZ3PR3DHRHiXhGsB1g9QxsgZDOsGv-SriQ2THX3jFs8-UVlTgA5yJCpYr9bqzAAWqq2gYP4ovntfhkUpsCXjsL2HjXYHSRjcXHcf7hJ3BnEiny-KmYxP5KjvtgEN7jbU82GPTU7UFJ9qg3vx1J7pV8h5jENm2In2R_sk44x1h3YvGuEL5fmXE04qroJAXkp9I74o6If2JVbxdt0VhhM',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOsi24Dqf-NLCM6oePCbU-wL29Rqd0D7KQ0EFbIN4FY_pHTHyN9L7ZQfTotF_i9BfWz0Qo_tk3U4e1CVe2js8n2VCG6nKvq7m3ZlcJo8VGzL9dSKFh12lzuhBWmNqTbomIfm4m-hkV-nJgpnqZrm4FCh9ybekPIX0CI-dcLr0K9AzfbihF4s0vxWvtI9mzKE-HhXfGSGEypeK7AxaWhmAcTMVh1I17tN0FH4r_oMJ9mzBfOE6Y9F0C7OSBSNic',
     desc: '12 个月不同合作插画主题，300g 特种纸搭配稳固立式底座。',
     descEn: '12 illustrated monthly spreads on 300g art paper with sturdy standing base.',
     whatIsIt:
@@ -123,7 +129,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Bags & Storage',
     designer: 'Studio Butter',
     price: 14,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ-hVi5P87vd6QMXPbAO_YFYsnpJ19bQRZgyHI59tOBXZ3PR3DHRHiXhGsB1g9QxsgZDOsGv-SriQ2THX3jFs8-UVlTgA5yJCpYr9bqzAAWqq2gYP4ovntfhkUpsCXjsL2HjXYHSRjcXHcf7hJ3BnEiny-KmYxP5KjvtgEN7jbU82GPTU7UFJ9qg3vx1J7pV8h5jENm2In2R_sk44x1h3YvGuEL5fmXE04qroJAXkp9I74o6If2JVbxdt0VhhM',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOsi24Dqf-NLCM6oePCbU-wL29Rqd0D7KQ0EFbIN4FY_pHTHyN9L7ZQfTotF_i9BfWz0Qo_tk3U4e1CVe2js8n2VCG6nKvq7m3ZlcJo8VGzL9dSKFh12lzuhBWmNqTbomIfm4m-hkV-nJgpnqZrm4FCh9ybekPIX0CI-dcLr0K9AzfbihF4s0vxWvtI9mzKE-HhXfGSGEypeK7AxaWhmAcTMVh1I17tN0FH4r_oMJ9mzBfOE6Y9F0C7OSBSNic',
     desc: '双层分类内页防折痕，轻松收纳试卷、合同与手账贴纸。',
     descEn: 'Dual-pocket crease-resistant folder for notes, documents, and sticker sheets.',
     whatIsIt:
@@ -150,7 +156,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Accessories',
     designer: 'Mochi Bear IP',
     price: 15,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6Hd1scNpNQI-I95iIYQ96Xnwc1wHNwVVYKuxyMZUesIL3YhQ1q_M7coxNsbbh0gzpQGa8SvA5MQI9xbB7Gvj4TEinfBu1iADAy-aQwhRqeRCYMSLVBDy67dg5zUPkHXQF4jFLyNsHsaJvg9C50SwPmStmof485jFznX5EjU3FDZC3Cq2hhnP5Wbxv68NGleDqWaaE4LaIEfu1GJ3tokIop1qVRmxC_636E3Z-ByghuWypv0_z7PaFQfA',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrASD8Z2jKIT1bUM5FCKMWH5GUgxpU6ur1d-DMiIJciprkciKR12eRgzKC00e64DFvttpfHLz5rg8aJImkncCSsGSdxuIL3gWh9uVc-u98qu-IY3JNzfuVcKeeCCpLasAeFuH2VQanrHpZrRAdhPWc-Dyi6Y2I1Ai7QKklMzNOtEsU4oLLFzv2TttAAQLOT3rtaB6N8AP0MO2ojSeKUQefEEQOq-0ObH0lQX3LIejEuNVORFWNxtYKl7pGU',
     desc: '强力隐形磁铁吸附稳固，装点冰箱与桌面洞洞板。',
     descEn: 'Strong concealed magnet to brighten fridges, lockers, and desk pegboards.',
     whatIsIt:
@@ -177,7 +183,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Accessories',
     designer: 'Mochi Bear IP',
     price: 22,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBOVGWJKPqdYV2Hycc0PzEFMJ8-YgZJTR92MV8vYIMdk1FZn_qMVWzxf6arbwc1ffHDJ7thItegVjMo_QWm1hILBxhAx3c-oxQ_4cG_Fsvvku5rycVAidhmjzQepfBgbTfJVxptKMoaerijCdVtnwnO8SiDbk_i9mhZ0k8xd3qwP8KXldLYqRqYwB8Ir-LiOyDWQKTc5wqJvoZm0KnAsr4pUMkVvEY5SmIDHxvF2z_bKuW3ezSghyrs8A',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrD6nrLY9sXiBnnibXKK_vdt6FsVZrRJ3m5JKEkyihjOgPxLWLiJrg91Zq4Zc8LmUIUd_3EFffgcr8dqfvWeW5aZ2IQZtqF_TAcVzZlxR5hm1cC3KWjIip5VK6ugtdtlm6ZwJjfeyxShnBjkVSal1NuhswRhqmBCiUwZrhsX6L0zrtoa7N0EC6VGk-jPF99Uks6Dr6jBZxvSBG7zZTVHFu2b8PUQo836odwkYC3HB7_4zQHF7bq8GNr6VA',
     desc: '60cm 顺滑伸缩易拉扣，保护学生证、门禁卡与公交卡。',
     descEn: 'Smooth 60cm retractable reel to protect student IDs, access & transit cards.',
     whatIsIt:
@@ -205,7 +211,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'Studio Butter',
     price: 10,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsBEjA3jHkGeeqVDdqCUfN-BW9ASmuKjIMKgeKUy3oPaEgSG0SsXTMSYeg7lTclVF2zpFNkAuIcHB45pr5LL-srRX8c6UWGvBZ1uU6fyGTgEJ42AQEyMVxI0iHjeFrRsRVJ2NJyCpsFC7kLGKeG88Qacl-wipmm2Xh1B-qYnDuHTf_TlsEwYK29vmmBEiHcFVHymnsJB6XQ9OCP_VwNFAJlSevdUo1X8ScjQqebEe4YeZipOdP0vo4lB5p_j5g',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBVouSdmZ2QzsIBUpNItD8Hdkz_gannqU82oXdfSpzRn7xdAA438YQdBtCo1OHZCcaC7yPKwf2ue2FsPy_-9f59ZkfdKTloiO5u-DJQjOj5lEv4D637qBrp51MmATixjTG7JrrkdSdp8vKSHQ5V0FF6jRL4dKi_czgqvHWGN_DqByFsMM5SA4qmXmlGQpp6N1N9Pv-44fTFlWTPhl8rT77oJv7m8zr9XjZmGJ4maPRpBi2fZGU_9NhzBMsIiPHf',
     desc: '可重复粘贴不留残胶，书写顺滑不透墨。',
     descEn: 'Repositionable residue-free adhesive with smooth bleed-resistant paper.',
     whatIsIt:
@@ -232,7 +238,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'LUMAA & Friends',
     price: 12,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsBEjA3jHkGeeqVDdqCUfN-BW9ASmuKjIMKgeKUy3oPaEgSG0SsXTMSYeg7lTclVF2zpFNkAuIcHB45pr5LL-srRX8c6UWGvBZ1uU6fyGTgEJ42AQEyMVxI0iHjeFrRsRVJ2NJyCpsFC7kLGKeG88Qacl-wipmm2Xh1B-qYnDuHTf_TlsEwYK29vmmBEiHcFVHymnsJB6XQ9OCP_VwNFAJlSevdUo1X8ScjQqebEe4YeZipOdP0vo4lB5p_j5g',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBVouSdmZ2QzsIBUpNItD8Hdkz_gannqU82oXdfSpzRn7xdAA438YQdBtCo1OHZCcaC7yPKwf2ue2FsPy_-9f59ZkfdKTloiO5u-DJQjOj5lEv4D637qBrp51MmATixjTG7JrrkdSdp8vKSHQ5V0FF6jRL4dKi_czgqvHWGN_DqByFsMM5SA4qmXmlGQpp6N1N9Pv-44fTFlWTPhl8rT77oJv7m8zr9XjZmGJ4maPRpBi2fZGU_9NhzBMsIiPHf',
     desc: '高粘防水哑光贴纸，适合装饰水杯、手机壳与笔记本。',
     descEn: 'Waterproof matte vinyl stickers for tumblers, phone cases, and journals.',
     whatIsIt:
@@ -259,7 +265,7 @@ export const PRODUCTS: Product[] = [
     categoryEn: 'Stationery',
     designer: 'Studio Butter',
     price: 26,
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsBEjA3jHkGeeqVDdqCUfN-BW9ASmuKjIMKgeKUy3oPaEgSG0SsXTMSYeg7lTclVF2zpFNkAuIcHB45pr5LL-srRX8c6UWGvBZ1uU6fyGTgEJ42AQEyMVxI0iHjeFrRsRVJ2NJyCpsFC7kLGKeG88Qacl-wipmm2Xh1B-qYnDuHTf_TlsEwYK29vmmBEiHcFVHymnsJB6XQ9OCP_VwNFAJlSevdUo1X8ScjQqebEe4YeZipOdP0vo4lB5p_j5g',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBVouSdmZ2QzsIBUpNItD8Hdkz_gannqU82oXdfSpzRn7xdAA438YQdBtCo1OHZCcaC7yPKwf2ue2FsPy_-9f59ZkfdKTloiO5u-DJQjOj5lEv4D637qBrp51MmATixjTG7JrrkdSdp8vKSHQ5V0FF6jRL4dKi_czgqvHWGN_DqByFsMM5SA4qmXmlGQpp6N1N9Pv-44fTFlWTPhl8rT77oJv7m8zr9XjZmGJ4maPRpBi2fZGU_9NhzBMsIiPHf',
     desc: '100g 护眼米白道林纸，锁线装订可完全平摊书写。',
     descEn: '100g eye-friendly cream paper with Smyth-sewn 180° lay-flat binding.',
     whatIsIt:
@@ -279,13 +285,10 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const BESTSELLER_IDS = ['ak-01', 'tb-03', 'cl-04'];
-
 export function getCartKey(id: string, variantId?: string): string {
   return `${id}::${variantId || 'default'}`;
 }
 
-export function getProductVariant(p: Product | undefined, variantId?: string | null): ProductVariant | null {
-  if (!p || !p.variants || p.variants.length === 0) return null;
-  return p.variants.find((v) => v.id === variantId) || p.variants[0];
+export function getProductVariant(product: Product, variantId?: string) {
+  return product.variants.find((v) => v.id === variantId) || product.variants[0];
 }
