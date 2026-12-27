@@ -1,25 +1,20 @@
-# LUMAA LIFE V2
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Responsive React + TypeScript storefront built with Vite and Tailwind CSS.
+# Run and deploy your AI Studio app
 
-## Local development
+This contains everything you need to run your app locally.
 
-Requirements: Node.js 22 or later.
+View your app in AI Studio: https://ai.studio/apps/91cc2f0d-9439-4b15-9834-939928369392
 
-```bash
-npm install
-npm run dev
-```
+## Run Locally
 
-## Production build
+**Prerequisites:**  Node.js
 
-```bash
-npm run build
-npm run preview
-```
 
-## Deploy to Vercel
-
-Import this repository into Vercel. Use the Vite framework preset, `npm run build` as the build command, and `dist` as the output directory. No Gemini API key is required by the current storefront build.
-
-The supplied LUMAA LIFE brand artwork is stored locally at `public/lumaa-brand-header.webp` and is served from `/lumaa-brand-header.webp`.
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

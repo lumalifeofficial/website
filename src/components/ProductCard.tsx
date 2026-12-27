@@ -1,303 +1,149 @@
 import React, { useRef, useState } from 'react';
-import { I18N } from '../data/i18n';
-import type { Lang, Product } from '../types';
-import { flyProductToTarget } from '../utils/animations';
+import { Heart, ShoppingCart } from 'lucide-react';
+import { formatColorsBadge, UI_COPY } from '../data/i18n';
+import { Lang, Product } from '../types';
+import { SmartImage } from './SmartImage';
 
 interface ProductCardProps {
   product: Product;
   lang: Lang;
-  wished: boolean;
+  isWished: boolean;
   onOpenDetail: (id: string) => void;
-  onAddToCart: (id: string) => void;
-  onToggleWishlist: (id: string) => void;
-  enterClass?: string;
-  animationDelayMs?: number;
-  useCategorySub?: boolean;
-  compactMobile?: boolean;
+  onToggleWish: (id: string, sourceEl?: HTMLElement | null) => void;
+  onAddToCart: (id: string, variantId: string, sourceEl?: HTMLElement | null) => void;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   lang,
-  wished,
+  isWished,
   onOpenDetail,
+  onToggleWish,
   onAddToCart,
-  onToggleWishlist,
-  enterClass = '',
-  animationDelayMs = 0,
-  useCategorySub = false,
-  compactMobile = false,
 }) => {
-  const dict = I18N[lang];
-  const cardRef = useRef<HTMLElement>(null);
-  const [imgLoaded, setImgLoaded] = useState(false);
-  const [imgError, setImgError] = useState(false);
-
-  const pName = lang === 'en' ? product.en : product.name;
-  const pSub =
-    lang === 'en'
-      ? `${product.designer} · ${product.categoryEn}`
-      : `${product.designer} · ${useCategorySub ? product.category : product.en}`;
-  const pDesc = lang === 'en' ? product.descEn : product.desc;
+  const copy = UI_COPY[lang];
+  const cardRef = useRef<HTMLElement | null>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (compactMobile || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
     const el = cardRef.current;
-    if (!el) return;
+    if (!el || window.matchMedia('(hover: none)').matches) return;
     const rect = el.getBoundingClientRect();
-    const relX = e.clientX - rect.left;
-    const relY = e.clientY - rect.top;
-    const px = relX / rect.width - 0.5;
-    const py = relY / rect.height - 0.5;
-    const rotY = px * 16;
-    const rotX = -py * 16;
-    el.style.setProperty('--glow-x', `${relX.toFixed(1)}px`);
-    el.style.setProperty('--glow-y', `${relY.toFixed(1)}px`);
-    el.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.02)`;
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 7, ry: x * 7, active: true });
   };
 
   const handleMouseLeave = () => {
-    if (compactMobile) return;
-    const el = cardRef.current;
-    if (!el) return;
-    el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+    setTilt({ rx: 0, ry: 0, active: false });
   };
 
-  const handleAddClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    const target = e.currentTarget;
-    flyProductToTarget(target, 'open-cart-btn', 'cart-count', () => {
-      onAddToCart(product.id);
-    });
-  };
-
-  const handleWishClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    const target = e.currentTarget;
-    if (!wished) {
-      flyProductToTarget(target, 'open-wishlist-btn', 'wishlist-count', () => {
-        onToggleWishlist(product.id);
-      });
-    } else {
-      onToggleWishlist(product.id);
-    }
-  };
-
-  if (compactMobile) {
-    return (
-      <article
-        ref={cardRef}
-        onClick={(e) => {
-          if ((e.target as HTMLElement).closest('button, a, input')) return;
-          onOpenDetail(product.id);
-        }}
-        style={animationDelayMs > 0 ? { animationDelay: `${animationDelayMs}ms` } : undefined}
-        className={`${enterClass} tilt-card cursor-pointer rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/50 p-2.5 shadow-sm flex flex-col justify-between gap-2 min-w-0 overflow-hidden`}
-      >
-        <div className="min-w-0">
-          <div className="blur-up-wrap relative rounded-md overflow-hidden mb-2 aspect-square bg-brand-cream">
-            {!imgError ? (
-              <img
-                src={product.img}
-                alt={pName}
-                referrerPolicy="no-referrer"
-                onLoad={() => setImgLoaded(true)}
-                onError={() => setImgError(true)}
-                className={`blur-up-img w-full h-full object-cover ${imgLoaded ? 'is-loaded' : ''}`}
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-brand-cream via-light-surface-variant to-brand-butter/60">
-                <span className="material-symbols-outlined text-[32px] text-light-primary/70 mb-1">
-                  redeem
-                </span>
-                <span className="font-title text-label-sm text-light-on-surface line-clamp-2">{pName}</span>
-              </div>
-            )}
-
-            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-sm bg-light-surface-container-lowest/90 backdrop-blur-sm border border-light-outline-variant/40 text-light-on-surface font-mono text-[10px] tracking-wide">
-              PRE-ORDER
-            </span>
-          </div>
-
-          <div className="flex items-baseline justify-between gap-1.5 mb-0.5">
-            <h3 className="font-title text-title-md text-light-on-surface truncate min-w-0">{pName}</h3>
-            <span className="font-title text-title-md text-light-primary tabular-nums shrink-0">
-              RM {product.price.toFixed(0)}
-            </span>
-          </div>
-
-          <p className="font-label text-label-sm text-light-secondary truncate mb-1">
-            {product.designer}
-          </p>
-          <p className="font-body text-body-md text-light-on-surface-variant line-clamp-2">
-            {pDesc}
-          </p>
-
-          {product.variants.length > 0 && (
-            <div className="flex items-center gap-1 mt-1.5">
-              {product.variants.slice(0, 4).map((v) => (
-                <span
-                  key={v.id}
-                  className="w-2.5 h-2.5 rounded-full border border-light-on-surface/15 inline-block shrink-0"
-                  style={{ backgroundColor: v.color }}
-                  title={lang === 'en' ? v.nameEn : v.name}
-                />
-              ))}
-              {product.variants.length > 1 && (
-                <span className="font-mono text-[10px] text-light-secondary ml-0.5">
-                  {product.variants.length}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-
-        <footer className="pt-1.5 border-t border-light-outline-variant/25 flex items-center gap-1.5 min-w-0">
-          <button
-            type="button"
-            onClick={handleAddClick}
-            className="add-cart-btn lumaa-hover-btn flex-1 min-w-0 h-8 px-2.5 rounded-md lumaa-ribbon-gradient text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
-          >
-            <span className="material-symbols-outlined text-[15px] pointer-events-none shrink-0" aria-hidden="true">
-              add_shopping_cart
-            </span>
-            <span className="truncate">{lang === 'en' ? 'Add' : '加入清单'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleWishClick}
-            aria-label={dict.add_to_wishlist}
-            className="wish-toggle-btn lumaa-hover-btn w-8 h-8 shrink-0 rounded-md bg-light-surface-container-low border border-light-outline-variant/70 inline-flex items-center justify-center cursor-pointer"
-          >
-            <span
-              className={`material-symbols-outlined text-[16px] pointer-events-none ${
-                wished ? 'text-light-primary' : 'text-light-on-surface-variant'
-              }`}
-              style={wished ? { fontVariationSettings: "'FILL' 1" } : undefined}
-              aria-hidden="true"
-            >
-              favorite
-            </span>
-          </button>
-        </footer>
-      </article>
-    );
-  }
+  const pName = lang === 'en' ? product.en : product.name;
+  const pSub =
+    lang === 'en' ? `${product.designer} · ${product.categoryEn}` : `${product.designer} · ${product.en}`;
+  const pDesc = lang === 'en' ? product.descEn : product.desc;
 
   return (
     <article
       ref={cardRef}
-      onClick={(e) => {
-        if ((e.target as HTMLElement).closest('button, a, input')) return;
-        onOpenDetail(product.id);
-      }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={animationDelayMs > 0 ? { animationDelay: `${animationDelayMs}ms` } : undefined}
-      className={`${enterClass} tilt-card cursor-pointer rounded-md bg-light-surface-container-lowest border border-light-outline-variant/50 p-3.5 sm:p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md`}
+      style={{
+        transform: tilt.active
+          ? `perspective(900px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateY(-4px)`
+          : 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)',
+      }}
+      className="tilt-card group rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/50 overflow-hidden shadow-sm flex flex-col justify-between"
     >
-      <div>
-        <div className="blur-up-wrap relative rounded-DEFAULT overflow-hidden mb-3 aspect-square">
-          {!imgError ? (
-            <img
+      <div className="flex flex-col flex-1">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-cream">
+          <button
+            type="button"
+            onClick={() => onOpenDetail(product.id)}
+            aria-label={pName}
+            className="w-full h-full block cursor-pointer"
+          >
+            <SmartImage
               src={product.img}
               alt={pName}
-              referrerPolicy="no-referrer"
-              onLoad={() => setImgLoaded(true)}
-              onError={() => setImgError(true)}
-              className={`blur-up-img w-full h-full object-cover ${imgLoaded ? 'is-loaded' : ''}`}
+              fallbackLabel={pName}
+              wrapperClassName="w-full h-full"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-brand-cream via-light-surface-variant to-brand-butter/60">
-              <span className="material-symbols-outlined text-[40px] text-light-primary/70 mb-2">
-                redeem
-              </span>
-              <span className="font-title text-title-md text-light-on-surface">{pName}</span>
-            </div>
-          )}
-
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-butter text-light-on-tertiary-container font-label text-label-sm shadow-sm">
-            Pre-Order
-          </span>
+          </button>
 
           <button
             type="button"
-            onClick={handleWishClick}
-            aria-label={dict.add_to_wishlist}
-            style={{ transform: 'translateZ(24px)' }}
-            className="wish-toggle-btn absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant/40 inline-flex items-center justify-center shadow-sm cursor-pointer transition-transform hover:scale-110 active:scale-95"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleWish(product.id, e.currentTarget);
+            }}
+            aria-label={isWished ? copy.detailWishSaved : copy.detailWishAdd}
+            className="absolute top-2.5 right-2.5 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 backdrop-blur-sm border border-light-outline-variant/40 shadow-sm inline-flex items-center justify-center cursor-pointer transition-transform active:scale-90 hover:scale-105"
           >
-            <span
-              className={`material-symbols-outlined text-[20px] pointer-events-none ${
-                wished ? 'text-light-primary' : 'text-light-on-surface-variant'
+            <Heart
+              className={`w-4 h-4 transition-colors ${
+                isWished ? 'fill-light-primary text-light-primary' : 'text-light-on-surface-variant'
               }`}
-              style={wished ? { fontVariationSettings: "'FILL' 1" } : undefined}
-            >
-              favorite
-            </span>
+            />
           </button>
-        </div>
 
-        <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="font-title text-title-lg text-light-on-surface">{pName}</h3>
-          <span className="font-title text-title-md text-light-primary tabular-nums shrink-0">
-            RM {product.price.toFixed(2)}
+          <span className="hidden sm:inline-block absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-sm font-mono text-[11px] font-medium text-light-secondary border border-light-outline-variant/30">
+            {product.sku}
           </span>
         </div>
 
-        <p className="font-label text-label-sm text-light-secondary mb-2">{pSub}</p>
-        <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{pDesc}</p>
+        <div className="p-3 sm:p-4 flex flex-col gap-1.5 flex-1">
+          <p className="font-label text-[11px] sm:text-label-sm text-light-secondary truncate">
+            {pSub}
+          </p>
+          <button
+            type="button"
+            onClick={() => onOpenDetail(product.id)}
+            className="font-title text-[14px] sm:text-title-md text-light-on-surface hover:text-light-primary text-left line-clamp-1 cursor-pointer transition-colors"
+          >
+            {pName}
+          </button>
+          <p className="hidden sm:block font-body text-body-md text-light-on-surface-variant line-clamp-2 mt-0.5">
+            {pDesc}
+          </p>
 
-        {product.variants.length > 0 && (
-          <div className="flex items-center gap-1.5 mt-2">
-            <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5 mt-auto pt-2">
+            <div className="flex items-center -space-x-0.5">
               {product.variants.slice(0, 4).map((v) => (
                 <span
                   key={v.id}
-                  className="w-3 h-3 rounded-full border border-light-on-surface/15 inline-block"
-                  style={{ backgroundColor: v.color }}
                   title={lang === 'en' ? v.nameEn : v.name}
+                  className="w-3.5 h-3.5 rounded-full border border-white ring-1 ring-black/10"
+                  style={{ backgroundColor: v.color }}
                 />
               ))}
             </div>
-            <span className="font-label text-label-sm text-light-on-surface-variant">
-              {dict.detail_colors_badge(product.variants.length)}
+            <span className="font-label text-[11px] text-light-secondary ml-1">
+              {formatColorsBadge(lang, product.variants.length)}
             </span>
           </div>
-        )}
+        </div>
       </div>
 
-      <footer className="pt-2 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={handleAddClick}
-          className="add-cart-btn lumaa-hover-btn flex-1 min-h-[44px] py-2.5 px-3 rounded-full lumaa-ribbon-gradient text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
-        >
-          <span className="material-symbols-outlined text-[17px] pointer-events-none" aria-hidden="true">
-            add_shopping_cart
-          </span>
-          <span>{dict.add_to_cart}</span>
-        </button>
+      <div className="px-3 pb-3 sm:px-4 sm:pb-4 pt-2 border-t border-light-outline-variant/25 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="font-headline text-[16px] sm:text-[18px] text-light-primary tabular-nums whitespace-nowrap">
+            RM {product.price.toFixed(2)}
+          </p>
+        </div>
 
         <button
           type="button"
-          onClick={handleWishClick}
-          aria-label={dict.add_to_wishlist}
-          className="lumaa-hover-btn min-h-[44px] min-w-[44px] px-3 sm:px-3.5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-sm inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+          onClick={(e) => {
+            onAddToCart(product.id, product.variants[0].id, cardRef.current);
+          }}
+          className="lumaa-hover-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full lumaa-ribbon-gradient text-light-on-primary font-label text-[12px] sm:text-label-sm cursor-pointer whitespace-nowrap shrink-0"
         >
-          <span
-            className={`material-symbols-outlined text-[17px] pointer-events-none ${
-              wished ? 'text-light-primary' : 'text-light-on-surface-variant'
-            }`}
-            style={wished ? { fontVariationSettings: "'FILL' 1" } : undefined}
-            aria-hidden="true"
-          >
-            favorite
-          </span>
-          <span className="hidden min-[400px]:inline">{dict.add_to_wishlist}</span>
+          <ShoppingCart className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">{copy.addToCart}</span>
         </button>
-      </footer>
+      </div>
     </article>
   );
 };

@@ -2,16 +2,18 @@ export type Lang = 'zh' | 'en';
 
 export type PageView =
   | 'home'
-  | 'about'
-  | 'collaborators'
   | 'merch'
-  | 'socials'
   | 'catalog'
   | 'product-detail'
+  | 'about'
+  | 'collaborators'
+  | 'socials'
   | 'policies'
   | 'faq';
 
-export type ProductCategory = '饰品挂件' | '包袋收纳' | '桌面文具';
+export type CategoryFilter = 'all' | '饰品挂件' | '包袋收纳' | '桌面文具';
+
+export type SortOption = 'default' | 'price-asc' | 'price-desc';
 
 export interface ProductVariant {
   id: string;
@@ -25,7 +27,7 @@ export interface Product {
   sku: string;
   name: string;
   en: string;
-  category: ProductCategory;
+  category: Exclude<CategoryFilter, 'all'>;
   categoryEn: string;
   designer: string;
   price: number;
@@ -47,12 +49,4 @@ export interface CartItem {
   id: string;
   variantId: string;
   qty: number;
-}
-
-export interface CatalogFilterState {
-  ip: string;
-  category: string;
-  minPrice: number | null;
-  maxPrice: number | null;
-  sort: 'default' | 'price-asc' | 'price-desc';
 }

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { CatalogView } from './components/CatalogView';
-import { CartDrawer, TermsModal, WishlistDrawer } from './components/Drawers';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
+import { CartDrawer, WishlistDrawer } from './components/Drawers';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
@@ -10,34 +10,40 @@ import {
   FaqView,
   PoliciesView,
   SocialsView,
-} from './components/InfoPages';
-import { MerchView } from './components/MerchView';
+} from './components/InfoViews';
+import { CatalogView, MerchView } from './components/MerchViews';
+import { MobileNavDrawer } from './components/MobileNavDrawer';
 import { ProductDetailView } from './components/ProductDetailView';
-import { detectDefaultLang, I18N } from './data/i18n';
+import { UI_COPY } from './data/i18n';
 import { getCartKey, getProductVariant, PRODUCTS } from './data/products';
-import type { CartItem, CatalogFilterState, Lang, PageView } from './types';
-import { smoothScrollToY, triggerJellyPop } from './utils/animations';
-import { useIsMobile } from './utils/device';
+import { CartItem, CategoryFilter, Lang, PageView } from './types';
 
-const TERMS_KEY = 'lumaa_terms_accepted';
-const CART_KEY = 'lumaa_cart_v2';
-const WISH_KEY = 'lumaa_wishlist_v2';
+const LANG_KEY = 'lumaa_lang';
+const CART_KEY = 'lumaa_cart_v1';
+const WISH_KEY = 'lumaa_wishlist_v1';
 
-const DEFAULT_CART: CartItem[] = [];
+const DEFAULT_CART: CartItem[] = [
+  { key: getCartKey('ak-01', 'strawberry'), id: 'ak-01', variantId: 'strawberry', qty: 1 },
+  { key: getCartKey('tb-03', 'natural'), id: 'tb-03', variantId: 'natural', qty: 1 },
+];
 
-const DEFAULT_WISHLIST: string[] = [];
+const DEFAULT_WISHLIST = ['ak-01', 'nb-10'];
 
-function readAcceptedTerms(): boolean {
+function loadLang(): Lang {
   try {
-    if (localStorage.getItem(TERMS_KEY) === '1') return true;
-    if (sessionStorage.getItem(TERMS_KEY) === '1') return true;
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'zh' || saved === 'en') return saved;
   } catch {
-    // ignore
+    // ignore storage errors
   }
-  return false;
+  if (typeof navigator !== 'undefined') {
+    const primary = String(navigator.language || '').toLowerCase();
+    return primary.startsWith('zh') ? 'zh' : 'en';
+  }
+  return 'zh';
 }
 
-function loadSavedCart(): CartItem[] {
+function loadCart(): CartItem[] {
   try {
     const raw = localStorage.getItem(CART_KEY);
     if (raw) {
@@ -45,12 +51,12 @@ function loadSavedCart(): CartItem[] {
       if (Array.isArray(parsed)) return parsed;
     }
   } catch {
-    // ignore
+    // ignore storage errors
   }
   return DEFAULT_CART;
 }
 
-function loadSavedWishlist(): string[] {
+function loadWishlist(): string[] {
   try {
     const raw = localStorage.getItem(WISH_KEY);
     if (raw) {
@@ -58,60 +64,78 @@ function loadSavedWishlist(): string[] {
       if (Array.isArray(parsed)) return parsed;
     }
   } catch {
-    // ignore
+    // ignore storage errors
   }
   return DEFAULT_WISHLIST;
 }
 
-export default function App() {
-  const [lang, setLang] = useState<Lang>(detectDefaultLang);
-  const [currentView, setCurrentView] = useState<PageView>('home');
-  const [merchFilter, setMerchFilter] = useState<string>('all');
-  const [catalogFilter, setCatalogFilter] = useState<CatalogFilterState>({
-    ip: 'all',
-    category: 'all',
-    minPrice: null,
-    maxPrice: null,
-    sort: 'default',
-  });
-  const [detailProductId, setDetailProductId] = useState<string>('ak-01');
-  const [productSearchTerm, setProductSearchTerm] = useState('');
+function flyToTarget(sourceEl: HTMLElement | null | undefined, targetEl: HTMLElement | null, imgUrl: string) {
+  if (!sourceEl || !targetEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sRect = sourceEl.getBoundingClientRect();
+  const tRect = targetEl.getBoundingClientRect();
 
-  const [cart, setCart] = useState<CartItem[]>(loadSavedCart);
-  const [cartSelected, setCartSelected] = useState<Set<string>>(
-    () => new Set(loadSavedCart().map((i) => i.key))
-  );
-  const [wishlist, setWishlist] = useState<string[]>(loadSavedWishlist);
-  const [wishSelected, setWishSelected] = useState<Set<string>>(
-    () => new Set(loadSavedWishlist())
-  );
+  const clone = document.createElement('img');
+  clone.src = imgUrl;
+  clone.referrerPolicy = 'no-referrer';
+  clone.className = 'lumaa-fly-clone';
+  const size = 48;
+  clone.style.width = `${size}px`;
+  clone.style.height = `${size}px`;
+  clone.style.left = `${sRect.left + sRect.width / 2 - size / 2}px`;
+  clone.style.top = `${sRect.top + Math.min(80, sRect.height / 2) - size / 2}px`;
+  document.body.appendChild(clone);
+
+  const dx = tRect.left + tRect.width / 2 - (sRect.left + sRect.width / 2);
+  const dy = tRect.top + tRect.height / 2 - (sRect.top + Math.min(80, sRect.height / 2));
+
+  clone.animate(
+    [
+      { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+      { transform: `translate3d(${dx * 0.5}px, ${dy * 0.5 - 65}px, 0) scale(0.75)`, opacity: 0.9 },
+      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.25)`, opacity: 0.15 },
+    ],
+    {
+      duration: 540,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    }
+  ).onfinish = () => clone.remove();
+}
+
+export default function App() {
+  const [lang, setLang] = useState<Lang>(loadLang);
+  const [viewHistory, setViewHistory] = useState<PageView[]>(['home']);
+  const [activeProductId, setActiveProductId] = useState<string>('ak-01');
+  const [merchCategory, setMerchCategory] = useState<CategoryFilter>('all');
+  const [catalogIpFilter, setCatalogIpFilter] = useState<string>('all');
+
+  const [cart, setCart] = useState<CartItem[]>(loadCart);
+  const [cartSelected, setCartSelected] = useState<string[]>(() => loadCart().map((i) => i.key));
+  const [wishlist, setWishlist] = useState<string[]>(loadWishlist);
+  const [wishSelected, setWishSelected] = useState<string[]>(loadWishlist);
 
   const [cartOpen, setCartOpen] = useState(false);
-  const [wishlistOpen, setWishlistOpen] = useState(false);
-  const [showTermsModal, setShowTermsModal] = useState(false);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [isStickyHeader, setIsStickyHeader] = useState(false);
+  const [wishOpen, setWishOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const [cartPopKey, setCartPopKey] = useState(0);
+  const [wishPopKey, setWishPopKey] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const isMobile = useIsMobile();
 
-  const viewHistoryRef = useRef<PageView[]>([]);
-  const scrollMapRef = useRef<Partial<Record<PageView, number>>>({});
-  const transitionTimerRef = useRef<number | null>(null);
+  const cartBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wishBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  const dict = I18N[lang];
+  const activeView = viewHistory[viewHistory.length - 1];
 
-  // Sync document lang & title
   useEffect(() => {
-    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hans';
-    document.title = dict.page_title;
+    document.title = UI_COPY[lang].pageTitle;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
     try {
-      localStorage.setItem('lumaa_lang', lang);
+      localStorage.setItem(LANG_KEY, lang);
     } catch {
       // ignore
     }
-  }, [lang, dict.page_title]);
+  }, [lang]);
 
-  // Persist cart & wishlist
   useEffect(() => {
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -128,354 +152,277 @@ export default function App() {
     }
   }, [wishlist]);
 
-  // Sticky navbar & back-to-top scroll listener
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setIsStickyHeader(y > 80);
-      setShowBackToTop(y > window.innerHeight);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setShowBackToTop(window.scrollY > window.innerHeight * 0.7);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Show user agreement modal once on first visit
-  useEffect(() => {
-    if (!readAcceptedTerms()) {
-      const timer = window.setTimeout(() => setShowTermsModal(true), 250);
-      return () => window.clearTimeout(timer);
-    }
+  const navigate = useCallback((view: PageView) => {
+    setViewHistory((prev) => {
+      if (prev[prev.length - 1] === view) return prev;
+      return [...prev.slice(-10), view];
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const persistTermsAccepted = () => {
-    try {
-      localStorage.setItem(TERMS_KEY, '1');
-      sessionStorage.setItem(TERMS_KEY, '1');
-    } catch {
-      // ignore
-    }
-    setShowTermsModal(false);
-  };
-
-  const navigateTo = useCallback(
-    (nextView: PageView, opts: { isBack?: boolean; afterSwitch?: () => void } = {}) => {
-      if (nextView === currentView) {
-        if (opts.afterSwitch) opts.afterSwitch();
-        return;
-      }
-
-      if (!opts.isBack) {
-        scrollMapRef.current[currentView] = window.scrollY;
-        const hist = viewHistoryRef.current;
-        if (hist[hist.length - 1] !== currentView) {
-          hist.push(currentView);
-        }
-      }
-
-      if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
-      setIsTransitioning(true);
-
-      transitionTimerRef.current = window.setTimeout(() => {
-        setCurrentView(nextView);
-        if (!opts.isBack) {
-          window.scrollTo(0, 0);
-        } else {
-          const savedY = scrollMapRef.current[nextView];
-          if (typeof savedY === 'number') {
-            window.requestAnimationFrame(() => window.scrollTo(0, savedY));
-          }
-        }
-        window.setTimeout(() => {
-          setIsTransitioning(false);
-          if (opts.afterSwitch) opts.afterSwitch();
-        }, 160);
-      }, 170);
-    },
-    [currentView]
-  );
-
-  const handleBack = useCallback(() => {
-    let prev = viewHistoryRef.current.pop() || 'home';
-    if (prev === currentView) {
-      prev = viewHistoryRef.current.pop() || 'home';
-    }
-    navigateTo(prev, { isBack: true });
-  }, [currentView, navigateTo]);
+  const goBack = useCallback(() => {
+    setViewHistory((prev) => (prev.length > 1 ? prev.slice(0, -1) : ['home']));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const handleOpenDetail = useCallback(
     (id: string) => {
-      setDetailProductId(id);
-      if (currentView === 'product-detail') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        navigateTo('product-detail');
-      }
+      setActiveProductId(id);
+      navigate('product-detail');
     },
-    [currentView, navigateTo]
+    [navigate]
   );
 
-  const handleJumpToIp = useCallback(
+  const handleJumpCategory = useCallback(
+    (cat: CategoryFilter) => {
+      setMerchCategory(cat);
+      navigate('merch');
+    },
+    [navigate]
+  );
+
+  const handleJumpIp = useCallback(
     (ip: string) => {
-      setCatalogFilter((prev) => ({ ...prev, ip }));
-      navigateTo('catalog');
+      setCatalogIpFilter(ip);
+      navigate('catalog');
     },
-    [navigateTo]
+    [navigate]
   );
 
-  const handleJumpToMerchFilter = useCallback(
-    (filter: string) => {
-      setMerchFilter(filter);
-      navigateTo('merch');
+  const handleAddToCart = useCallback(
+    (id: string, variantId: string, sourceEl?: HTMLElement | null, qty = 1) => {
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (!product) return;
+      const variant = getProductVariant(product, variantId);
+      const vId = variant ? variant.id : 'default';
+      const key = getCartKey(id, vId);
+
+      flyToTarget(sourceEl, cartBtnRef.current, product.img);
+
+      setCart((prev) => {
+        const existing = prev.find((i) => i.key === key);
+        if (existing) {
+          return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + qty } : i));
+        }
+        return [...prev, { key, id, variantId: vId, qty }];
+      });
+      setCartSelected((prev) => (prev.includes(key) ? prev : [...prev, key]));
+      setCartPopKey((k) => k + 1);
     },
-    [navigateTo]
+    []
   );
 
-  const addToCartItem = useCallback((id: string, variantId?: string, qty = 1) => {
-    const p = PRODUCTS.find((x) => x.id === id);
-    if (!p) return;
-    const v = getProductVariant(p, variantId);
-    const vId = v ? v.id : 'default';
-    const key = getCartKey(id, vId);
-
-    setCart((prev) => {
-      const existing = prev.find((i) => i.key === key);
-      if (existing) {
-        return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + qty } : i));
-      }
-      return [...prev, { key, id, variantId: vId, qty }];
-    });
-    setCartSelected((prev) => new Set(prev).add(key));
-  }, []);
-
-  const toggleWishlistItem = useCallback((id: string) => {
+  const handleToggleWish = useCallback((id: string, sourceEl?: HTMLElement | null) => {
+    const product = PRODUCTS.find((p) => p.id === id);
     setWishlist((prev) => {
       const exists = prev.includes(id);
       if (exists) {
-        setWishSelected((sel) => {
-          const next = new Set(sel);
-          next.delete(id);
-          return next;
-        });
+        setWishSelected((s) => s.filter((x) => x !== id));
         return prev.filter((x) => x !== id);
       } else {
-        setWishSelected((sel) => new Set(sel).add(id));
+        if (product) flyToTarget(sourceEl, wishBtnRef.current, product.img);
+        setWishSelected((s) => (s.includes(id) ? s : [...s, id]));
+        setWishPopKey((k) => k + 1);
         return [...prev, id];
       }
     });
   }, []);
 
-  const totalCartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const handleUpdateCartQty = (key: string, delta: number) => {
+    setCart((prev) =>
+      prev
+        .map((i) => (i.key === key ? { ...i, qty: i.qty + delta } : i))
+        .filter((i) => i.qty > 0)
+    );
+  };
+
+  const handleRemoveCartItem = (key: string) => {
+    setCart((prev) => prev.filter((i) => i.key !== key));
+    setCartSelected((prev) => prev.filter((k) => k !== key));
+  };
+
+  const handleToggleCartSelect = (key: string) => {
+    setCartSelected((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    );
+  };
+
+  const handleToggleCartSelectAll = () => {
+    setCartSelected((prev) =>
+      prev.length === cart.length ? [] : cart.map((i) => i.key)
+    );
+  };
+
+  const handleToggleWishSelect = (id: string) => {
+    setWishSelected((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const handleToggleWishSelectAll = () => {
+    setWishSelected((prev) => (prev.length === wishlist.length ? [] : [...wishlist]));
+  };
+
+  const handleRemoveSelectedWish = () => {
+    const selectedSet = new Set(wishSelected);
+    setWishlist((prev) => prev.filter((id) => !selectedSet.has(id)));
+    setWishSelected([]);
+  };
+
+  const handleAddSelectedWishToCart = () => {
+    const ids = wishlist.filter((id) => wishSelected.includes(id));
+    ids.forEach((id) => {
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (product) handleAddToCart(id, product.variants[0].id, null, 1);
+    });
+    setWishOpen(false);
+    setCartOpen(true);
+  };
+
+  const activeProduct = PRODUCTS.find((p) => p.id === activeProductId) || PRODUCTS[0];
+  const cartTotalCount = cart.reduce((sum, i) => sum + i.qty, 0);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-light-background text-light-on-background">
       <Header
         lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === 'zh' ? 'en' : 'zh'))}
-        currentView={currentView}
-        onNavigate={(view) => navigateTo(view)}
-        onJumpToMerchFilter={handleJumpToMerchFilter}
-        wishlistCount={wishlist.length}
-        cartCount={totalCartCount}
-        onOpenWishlist={() => setWishlistOpen(true)}
+        onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
+        activeView={activeView}
+        onNavigate={navigate}
+        onJumpCategory={handleJumpCategory}
+        cartCount={cartTotalCount}
+        wishCount={wishlist.length}
+        cartPopKey={cartPopKey}
+        wishPopKey={wishPopKey}
         onOpenCart={() => setCartOpen(true)}
-        isSticky={isStickyHeader}
-        isMobile={isMobile}
-        onSearchProducts={(query) => {
-          setProductSearchTerm(query);
-          setCatalogFilter((prev) => ({ ...prev, ip: 'all', category: 'all' }));
-          navigateTo('catalog');
-        }}
+        onOpenWishlist={() => setWishOpen(true)}
+        onOpenMobileNav={() => setMobileNavOpen(true)}
+        cartBtnRef={cartBtnRef}
+        wishBtnRef={wishBtnRef}
       />
 
-      <main className={`flex-1 ${isTransitioning ? 'opacity-50 blur-[6px] transition-all duration-200' : 'transition-all duration-200'}`}>
-        {currentView === 'home' && (
+      <main className="flex-1">
+        {activeView === 'home' && (
           <HomeView
             lang={lang}
             wishlist={wishlist}
-            onNavigate={(view) => navigateTo(view)}
-            onJumpToIp={handleJumpToIp}
+            onNavigate={navigate}
+            onJumpIp={handleJumpIp}
             onOpenDetail={handleOpenDetail}
-            onAddToCart={(id) => addToCartItem(id)}
-            onToggleWishlist={toggleWishlistItem}
-            isMobile={isMobile}
+            onToggleWish={handleToggleWish}
+            onAddToCart={(id, vId, el) => handleAddToCart(id, vId, el, 1)}
           />
         )}
 
-        {currentView === 'about' && <AboutView lang={lang} onBack={handleBack} />}
-
-        {currentView === 'collaborators' && <CollaboratorsView lang={lang} onBack={handleBack} />}
-
-        {currentView === 'merch' && (
+        {activeView === 'merch' && (
           <MerchView
             lang={lang}
-            activeFilter={merchFilter}
-            onChangeFilter={setMerchFilter}
+            activeCategory={merchCategory}
+            onChangeCategory={setMerchCategory}
             wishlist={wishlist}
-            onBack={handleBack}
-            onNavigate={(view) => navigateTo(view)}
+            onBack={goBack}
+            onNavigate={navigate}
             onOpenDetail={handleOpenDetail}
-            onAddToCart={(id) => addToCartItem(id)}
-            onToggleWishlist={toggleWishlistItem}
-            isMobile={isMobile}
+            onToggleWish={handleToggleWish}
+            onAddToCart={(id, vId, el) => handleAddToCart(id, vId, el, 1)}
           />
         )}
 
-        {currentView === 'socials' && <SocialsView lang={lang} onBack={handleBack} />}
-
-        {currentView === 'catalog' && (
+        {activeView === 'catalog' && (
           <CatalogView
             lang={lang}
-            filterState={catalogFilter}
-            onChangeFilterState={setCatalogFilter}
-            searchTerm={productSearchTerm}
+            initialIpFilter={catalogIpFilter}
+            onChangeIpFilter={setCatalogIpFilter}
             wishlist={wishlist}
-            onBack={handleBack}
+            onBack={goBack}
             onOpenDetail={handleOpenDetail}
-            onAddToCart={(id) => addToCartItem(id)}
-            onToggleWishlist={toggleWishlistItem}
-            isMobile={isMobile}
+            onToggleWish={handleToggleWish}
+            onAddToCart={(id, vId, el) => handleAddToCart(id, vId, el, 1)}
           />
         )}
 
-        {currentView === 'product-detail' && (
+        {activeView === 'product-detail' && (
           <ProductDetailView
-            productId={detailProductId}
+            product={activeProduct}
             lang={lang}
+            isWished={wishlist.includes(activeProduct.id)}
             wishlist={wishlist}
-            onBack={handleBack}
+            onBack={goBack}
             onOpenDetail={handleOpenDetail}
-            onAddToCart={addToCartItem}
-            onToggleWishlist={toggleWishlistItem}
-            isMobile={isMobile}
+            onToggleWish={handleToggleWish}
+            onAddToCart={handleAddToCart}
           />
         )}
 
-        {currentView === 'policies' && <PoliciesView lang={lang} onBack={handleBack} />}
-
-        {currentView === 'faq' && <FaqView lang={lang} onBack={handleBack} />}
+        {activeView === 'about' && <AboutView lang={lang} onBack={goBack} />}
+        {activeView === 'collaborators' && <CollaboratorsView lang={lang} onBack={goBack} />}
+        {activeView === 'socials' && <SocialsView lang={lang} onBack={goBack} />}
+        {activeView === 'policies' && <PoliciesView lang={lang} onBack={goBack} />}
+        {activeView === 'faq' && <FaqView lang={lang} onBack={goBack} />}
       </main>
 
-      <Footer lang={lang} />
+      <Footer lang={lang} onNavigate={navigate} />
+
+      <MobileNavDrawer
+        isOpen={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+        lang={lang}
+        activeView={activeView}
+        onNavigate={navigate}
+      />
 
       <CartDrawer
-        open={cartOpen}
+        isOpen={cartOpen}
+        onClose={() => setCartOpen(false)}
         lang={lang}
         cart={cart}
         selectedKeys={cartSelected}
-        onClose={() => setCartOpen(false)}
-        onToggleSelect={(key) =>
-          setCartSelected((prev) => {
-            const next = new Set(prev);
-            if (next.has(key)) next.delete(key);
-            else next.add(key);
-            return next;
-          })
-        }
-        onToggleSelectAll={(selectAll) =>
-          setCartSelected(selectAll ? new Set(cart.map((i) => i.key)) : new Set())
-        }
-        onUpdateQty={(key, delta) => {
-          setCart((prev) =>
-            prev
-              .map((i) => (i.key === key ? { ...i, qty: i.qty + delta } : i))
-              .filter((i) => i.qty > 0)
-          );
-        }}
-        onRemoveItem={(key) => {
-          setCart((prev) => prev.filter((i) => i.key !== key));
-          setCartSelected((prev) => {
-            const next = new Set(prev);
-            next.delete(key);
-            return next;
-          });
-        }}
-        onBrowseMerch={() => navigateTo('merch')}
+        onToggleSelect={handleToggleCartSelect}
+        onToggleSelectAll={handleToggleCartSelectAll}
+        onUpdateQty={handleUpdateCartQty}
+        onRemoveItem={handleRemoveCartItem}
+        onBrowseMerch={() => navigate('merch')}
+        onOpenProduct={handleOpenDetail}
       />
 
       <WishlistDrawer
-        open={wishlistOpen}
+        isOpen={wishOpen}
+        onClose={() => setWishOpen(false)}
         lang={lang}
         wishlist={wishlist}
         selectedIds={wishSelected}
-        onClose={() => setWishlistOpen(false)}
-        onToggleSelect={(id) =>
-          setWishSelected((prev) => {
-            const next = new Set(prev);
-            if (next.has(id)) next.delete(id);
-            else next.add(id);
-            return next;
-          })
-        }
-        onToggleSelectAll={(selectAll) =>
-          setWishSelected(selectAll ? new Set(wishlist) : new Set())
-        }
-        onMoveToCart={(id) => {
-          addToCartItem(id);
-          setWishlistOpen(false);
-          setCartOpen(true);
+        onToggleSelect={handleToggleWishSelect}
+        onToggleSelectAll={handleToggleWishSelectAll}
+        onRemoveSelected={handleRemoveSelectedWish}
+        onAddSelectedToCart={handleAddSelectedWishToCart}
+        onRemoveOne={(id) => handleToggleWish(id)}
+        onMoveOneToCart={(id) => {
+          const p = PRODUCTS.find((x) => x.id === id);
+          if (p) handleAddToCart(id, p.variants[0].id, null, 1);
         }}
-        onRemoveItem={(id) => {
-          setWishlist((prev) => prev.filter((x) => x !== id));
-          setWishSelected((prev) => {
-            const next = new Set(prev);
-            next.delete(id);
-            return next;
-          });
-        }}
-        onRemoveSelected={() => {
-          const toRemove = new Set(wishSelected);
-          setWishlist((prev) => prev.filter((id) => !toRemove.has(id)));
-          setWishSelected(new Set());
-        }}
-        onAddSelectedToCart={() => {
-          const toAdd = wishlist.filter((id) => wishSelected.has(id));
-          if (toAdd.length === 0) return;
-          toAdd.forEach((id) => addToCartItem(id));
-          setWishlistOpen(false);
-          triggerJellyPop(document.getElementById('cart-count'));
-          setCartOpen(true);
-        }}
-        onBrowseMerch={() => navigateTo('merch')}
+        onBrowseMerch={() => navigate('merch')}
+        onOpenProduct={handleOpenDetail}
       />
 
-      {showTermsModal && (
-        <TermsModal
-          lang={lang}
-          onAccept={persistTermsAccepted}
-          onViewFull={() => {
-            persistTermsAccepted();
-            navigateTo('policies');
-          }}
-        />
-      )}
-
-      {/* Back to Top Button */}
+      {/* Back to top button */}
       <button
         type="button"
-        id="back-to-top-btn"
-        aria-label="回到顶部"
-        onClick={() => smoothScrollToY(0, 500)}
-        className={`back-to-top w-12 h-12 rounded-full lumaa-ribbon-gradient text-light-on-primary shadow-lg inline-flex items-center justify-center cursor-pointer ${
-          currentView === 'product-detail' ? 'is-above-sticky-cta' : ''
-        } ${showBackToTop ? 'is-shown' : ''}`}
-      >
-        <span className="material-symbols-outlined text-[22px]">arrow_upward</span>
-      </button>
-
-      {/* Frosted Glass Page Transition Overlay */}
-      <div
-        id="page-transition-overlay"
-        aria-hidden={!isTransitioning}
-        className={`lumaa-glass-loader fixed inset-0 z-50 flex items-center justify-center ${
-          isTransitioning ? 'is-active' : ''
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label={lang === 'zh' ? '回到顶部' : 'Back to top'}
+        className={`fixed right-5 bottom-5 z-30 w-11 h-11 rounded-full lumaa-ribbon-gradient text-light-on-primary shadow-lg inline-flex items-center justify-center cursor-pointer transition-all duration-200 ${
+          showBackToTop
+            ? 'opacity-100 translate-y-0 pointer-events-auto hover:-translate-y-1'
+            : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
       >
-        <div className="rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant/60 px-6 py-3 shadow-lg flex items-center gap-3">
-          <span className="lumaa-loader-dot w-2.5 h-2.5 rounded-full lumaa-ribbon-gradient inline-block" />
-          <span className="font-label text-label-sm text-light-on-surface">{dict.loader_text}</span>
-        </div>
-      </div>
+        <ArrowUp className="w-5 h-5" />
+      </button>
     </div>
   );
 }
